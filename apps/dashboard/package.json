@@ -15,6 +15,7 @@
     "@karrio/developers": "*",
     "@karrio/hooks": "*",
     "@karrio/lib": "*",
+    "@karrio/rule-engine": "*",
     "@karrio/types": "*",
     "@karrio/ui": "*",
     "axios": "1.13.2",

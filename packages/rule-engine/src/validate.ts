@@ -91,7 +91,7 @@ export function validateBlock(input: unknown, opts: Pick<ValidateOptions, "block
       if (typeof f.expr !== "string") c.err(`${p}.expr`, "Required string");
       else {
         try {
-          for (const v of variablesOf(parseExpression(f.expr))) if (!known.has(v)) c.err(`${p}.expr`, `Unknown variable "${v}"`);
+          for (const v of Array.from(variablesOf(parseExpression(f.expr)))) if (!known.has(v)) c.err(`${p}.expr`, `Unknown variable "${v}"`);
         } catch (e) {
           c.err(`${p}.expr`, e instanceof ExpressionError ? e.message : String(e));
         }

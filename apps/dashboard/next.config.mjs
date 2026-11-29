@@ -82,6 +82,7 @@ const nextConfig = {
     "@karrio/admin",
     "@karrio/developers",
     "@karrio/app-store",
+    "@karrio/rule-engine",
   ],
   sassOptions: {
     includePaths: [

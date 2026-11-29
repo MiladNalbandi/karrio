@@ -11,8 +11,8 @@ export function normalizeParcel(parcel: EvaluationContext["parcel"]): Normalized
   const du: DimensionUnit = isDimensionUnit(parcel.dimension_unit) ? parcel.dimension_unit : "cm";
   const out: NormalizedParcel = { ...parcel };
   if (out.depth === undefined && parcel.height !== undefined) out.depth = parcel.height;
-  for (const f of WEIGHT_FIELDS) if (typeof out[f] === "number") out[f] = toKg(out[f] as number, wu);
-  for (const f of DIMENSION_FIELDS) if (typeof out[f] === "number") out[f] = toCm(out[f] as number, du);
+  for (const f of Array.from(WEIGHT_FIELDS)) if (typeof out[f] === "number") out[f] = toKg(out[f] as number, wu);
+  for (const f of Array.from(DIMENSION_FIELDS)) if (typeof out[f] === "number") out[f] = toCm(out[f] as number, du);
   out.weight_unit = "kg";
   out.dimension_unit = "cm";
   return out;
