@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.karrio.io/rule/v1.json",
+  "title": "Karrio rule",
+  "type": "object",
+  "required": ["$schema", "id", "name", "root"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "const": "karrio.rule/v1" },
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "priority": { "type": "integer" },
+    "is_active": { "type": "boolean" },
+    "units": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "weight": { "enum": ["kg", "lb", "oz", "g"] },
+        "dimension": { "enum": ["cm", "in", "mm"] }
+      }
+    },
+    "root": { "$ref": "#/$defs/node" }
+  },
+  "$defs": {
+    "unit": { "enum": ["kg", "lb", "oz", "g", "cm", "in", "mm"] },
+    "scalar": { "type": ["string", "number", "boolean"] },
+    "test": {
+      "type": "object",
+      "required": ["field", "op", "value"],
+      "properties": {
+        "field": { "type": "string", "minLength": 1 },
+        "op": { "enum": ["eq", "neq", "gt", "gte", "lt", "lte", "in", "not_in", "between"] },
+        "value": { "oneOf": [{ "$ref": "#/$defs/scalar" }, { "type": "array", "items": { "$ref": "#/$defs/scalar" } }] },
+        "unit": { "$ref": "#/$defs/unit" }
+      }
+    },
+    "testInput": {
+      "allOf": [{ "$ref": "#/$defs/test" }],
+      "properties": { "type": { "const": "test" }, "id": { "type": "string" } }
+    },
+    "customRef": {
+      "type": "object",
+      "required": ["type", "ref"],
+      "properties": { "type": { "const": "custom" }, "id": { "type": "string" }, "ref": { "type": "string", "minLength": 1 } }
+    },
+    "gateExpr": {
+      "type": "object",
+      "required": ["type", "op", "inputs"],
+      "properties": {
+        "type": { "const": "gate" },
+        "id": { "type": "string" },
+        "op": { "enum": ["and", "or", "not", "at_least"] },
+        "n": { "type": "integer", "minimum": 1 },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "anyOf": [{ "$ref": "#/$defs/testInput" }, { "$ref": "#/$defs/gateExpr" }, { "$ref": "#/$defs/customRef" }] }
+        }
+      }
+    },
+    "exits": {
+      "type": "object",
+      "required": ["yes", "no"],
+      "properties": { "yes": { "$ref": "#/$defs/node" }, "no": { "$ref": "#/$defs/node" } }
+    },
+    "node": {
+      "oneOf": [
+        {
+          "allOf": [{ "$ref": "#/$defs/exits" }],
+          "type": "object",
+          "required": ["type", "id", "test"],
+          "properties": { "type": { "const": "condition" }, "id": { "type": "string", "minLength": 1 }, "test": { "$ref": "#/$defs/test" } }
+        },
+        { "allOf": [{ "$ref": "#/$defs/gateExpr" }, { "$ref": "#/$defs/exits" }], "required": ["id"] },
+        { "allOf": [{ "$ref": "#/$defs/customRef" }, { "$ref": "#/$defs/exits" }], "required": ["id"] },
+        {
+          "type": "object",
+          "required": ["type", "id", "do"],
+          "properties": {
+            "type": { "const": "action" },
+            "id": { "type": "string", "minLength": 1 },
+            "do": { "enum": ["use_service", "select", "block_service"] },
+            "carrier": { "type": "string" },
+            "service": { "type": "string" },
+            "strategy": { "enum": ["cheapest", "fastest"] }
+          }
+        }
+      ]
+    }
+  }
+}

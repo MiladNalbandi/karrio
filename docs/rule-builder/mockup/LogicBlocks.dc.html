@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AND / OR blocks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4338CA}a:hover{color:#312E81}
+</style>
+</helmet>
+<div style="width: 1440px; height: 940px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #111827; background: #F4F5F7; font-size: 13px">
+
+<header style="height: 64px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 12px; padding: 0 24px">
+<a href="Main.dc.html" style="color: #4B5563; text-decoration: none; height: 36px; display: flex; align-items: center; padding: 0 10px; border: 1px solid #D1D5DB; border-radius: 6px">← Back to builder</a>
+<div style="display: flex; flex-direction: column; margin-left: 8px">
+<span style="font-size: 11px; color: #6B7280">Rule Builder / Logic blocks</span>
+<span style="font-size: 17px; font-weight: 600">AND / OR / NOT blocks</span>
+</div>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 16px 24px 0">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start">
+<span style="flex: none; width: 28px; height: 28px; border-radius: 99px; background: #111827; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700">{{s.n}}</span>
+<div style="display: flex; flex-direction: column; gap: 3px">
+<span style="font-weight: 600; font-size: 14px">{{s.title}}</span>
+<span style="color: #4B5563; line-height: 1.5">{{s.text}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div style="flex: 1; display: flex; gap: 16px; padding: 16px 24px; min-height: 0">
+
+<main aria-label="Example canvas" style="flex: 1; position: relative; overflow: hidden; border: 1px solid #E5E7EB; border-radius: 10px; background-color: #F8FAFC; background-image: radial-gradient(#D1D5DB 1px, transparent 1px); background-size: 20px 20px">
+
+<span style="position: absolute; left: 20px; top: 14px; font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">EXAMPLE 1 · SIMPLE OR</span>
+
+<div style="position: absolute; left: 40px; top: 40px; width: 220px; box-sizing: border-box; padding: 9px 12px; background: #FFFFFF; border: 1px solid #FCD34D; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #B45309">CONDITION · COUNTRY</div>
+<div style="font-size: 14px; font-weight: 600">Country is CA</div>
+</div>
+<div style="position: absolute; left: 40px; top: 120px; width: 220px; box-sizing: border-box; padding: 9px 12px; background: #FFFFFF; border: 1px solid #FCD34D; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #B45309">CONDITION · COUNTRY</div>
+<div style="font-size: 14px; font-weight: 600">Country is MX</div>
+</div>
+<div style="position: absolute; left: 260px; top: 67px; width: 40px; height: 2px; background: #6B7280"></div>
+<div style="position: absolute; left: 260px; top: 147px; width: 40px; height: 2px; background: #6B7280"></div>
+<div style="position: absolute; left: 299px; top: 67px; width: 2px; height: 82px; background: #6B7280"></div>
+<div style="position: absolute; left: 300px; top: 119px; width: 40px; height: 2px; background: #6B7280"></div>
+
+<div style="position: absolute; left: 340px; top: 76px; width: 180px; height: 90px; box-sizing: border-box; border-radius: 12px; background: #1E1B4B; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 6px 16px rgba(30,27,75,0.25)">
+<span style="font-size: 22px; font-weight: 700; letter-spacing: 0.04em">OR</span>
+<span style="font-size: 11px; color: #C7D2FE">any input is YES</span>
+</div>
+<div style="position: absolute; left: 334px; top: 114px; width: 12px; height: 12px; border-radius: 99px; background: #FFFFFF; border: 2px solid #1E1B4B"></div>
+
+<div style="position: absolute; left: 429px; top: 166px; width: 2px; height: 44px; background: #4F46E5"></div>
+<div style="position: absolute; left: 300px; top: 209px; width: 260px; height: 2px; background: #4F46E5"></div>
+<div style="position: absolute; left: 299px; top: 209px; width: 2px; height: 41px; background: #4F46E5"></div>
+<div style="position: absolute; left: 559px; top: 209px; width: 2px; height: 41px; background: #4F46E5"></div>
+<span style="position: absolute; left: 310px; top: 222px; font-size: 11px; font-weight: 700; color: #FFFFFF; background: #4F46E5; padding: 2px 7px; border-radius: 4px">YES</span>
+<span style="position: absolute; left: 570px; top: 222px; font-size: 11px; font-weight: 700; color: #374151; background: #E5E7EB; padding: 2px 7px; border-radius: 4px">NO</span>
+<div style="position: absolute; left: 210px; top: 250px; width: 180px; box-sizing: border-box; padding: 9px 12px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #047857">ACTION · USE CARRIER</div>
+<div style="font-size: 14px; font-weight: 600">DHL Express</div>
+</div>
+<div style="position: absolute; left: 470px; top: 250px; width: 180px; box-sizing: border-box; padding: 9px 12px; background: #FFFFFF; border: 1px solid #FCD34D; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #B45309">THEN · NEXT CONDITION</div>
+<div style="font-size: 14px; font-weight: 600">Weight &gt; 5 kg ?</div>
+</div>
+
+<div style="position: absolute; left: 20px; top: 330px; right: 20px; border-top: 1px dashed #D1D5DB"></div>
+<span style="position: absolute; left: 20px; top: 344px; font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">EXAMPLE 2 · AND INSIDE OR  —  (fragile AND heavy) OR pallet</span>
+
+<div style="position: absolute; left: 40px; top: 372px; width: 220px; box-sizing: border-box; padding: 9px 12px; background: #FFFFFF; border: 1px solid #FCD34D; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #B45309">CONDITION · OPTION</div>
+<div style="font-size: 14px; font-weight: 600">Fragile is yes</div>
+</div>
+<div style="position: absolute; left: 40px; top: 452px; width: 220px; box-sizing: border-box; padding: 9px 12px; background: #FFFFFF; border: 1px solid #FCD34D; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #B45309">CONDITION · WEIGHT</div>
+<div style="font-size: 14px; font-weight: 600">Weight &gt; 10 kg</div>
+</div>
+<div style="position: absolute; left: 260px; top: 399px; width: 20px; height: 2px; background: #6B7280"></div>
+<div style="position: absolute; left: 260px; top: 479px; width: 20px; height: 2px; background: #6B7280"></div>
+<div style="position: absolute; left: 279px; top: 399px; width: 2px; height: 82px; background: #6B7280"></div>
+<div style="position: absolute; left: 280px; top: 439px; width: 20px; height: 2px; background: #6B7280"></div>
+
+<div style="position: absolute; left: 300px; top: 400px; width: 150px; height: 80px; box-sizing: border-box; border-radius: 12px; background: #064E3B; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 6px 16px rgba(6,78,59,0.25)">
+<span style="font-size: 20px; font-weight: 700; letter-spacing: 0.04em">AND</span>
+<span style="font-size: 11px; color: #A7F3D0">all inputs YES</span>
+</div>
+
+<div style="position: absolute; left: 300px; top: 532px; width: 170px; box-sizing: border-box; padding: 9px 12px; background: #FFFFFF; border: 1px solid #FCD34D; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #B45309">CONDITION · BOX</div>
+<div style="font-size: 14px; font-weight: 600">Box is Pallet</div>
+</div>
+
+<div style="position: absolute; left: 450px; top: 439px; width: 70px; height: 2px; background: #6B7280"></div>
+<div style="position: absolute; left: 470px; top: 559px; width: 50px; height: 2px; background: #6B7280"></div>
+<div style="position: absolute; left: 519px; top: 439px; width: 2px; height: 122px; background: #6B7280"></div>
+<div style="position: absolute; left: 520px; top: 499px; width: 40px; height: 2px; background: #6B7280"></div>
+
+<div style="position: absolute; left: 560px; top: 455px; width: 170px; height: 90px; box-sizing: border-box; border-radius: 12px; background: #1E1B4B; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 0 0 4px #C7D2FE, 0 6px 16px rgba(30,27,75,0.25)">
+<span style="font-size: 22px; font-weight: 700; letter-spacing: 0.04em">OR</span>
+<span style="font-size: 11px; color: #C7D2FE">any input is YES</span>
+</div>
+
+<div style="position: absolute; left: 730px; top: 479px; width: 70px; height: 2px; background: #4F46E5"></div>
+<span style="position: absolute; left: 744px; top: 458px; font-size: 11px; font-weight: 700; color: #FFFFFF; background: #4F46E5; padding: 2px 7px; border-radius: 4px">YES</span>
+<div style="position: absolute; left: 800px; top: 455px; width: 170px; box-sizing: border-box; padding: 9px 12px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #047857">ACTION · USE CARRIER</div>
+<div style="font-size: 14px; font-weight: 600">Freight carrier</div>
+</div>
+<div style="position: absolute; left: 730px; top: 529px; width: 40px; height: 2px; background: #9CA3AF"></div>
+<div style="position: absolute; left: 769px; top: 529px; width: 2px; height: 52px; background: #9CA3AF"></div>
+<div style="position: absolute; left: 770px; top: 579px; width: 30px; height: 2px; background: #9CA3AF"></div>
+<span style="position: absolute; left: 730px; top: 590px; font-size: 11px; font-weight: 700; color: #374151; background: #E5E7EB; padding: 2px 7px; border-radius: 4px">NO</span>
+<div style="position: absolute; left: 800px; top: 555px; width: 170px; box-sizing: border-box; padding: 9px 12px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #047857">ACTION · STRATEGY</div>
+<div style="font-size: 14px; font-weight: 600">Cheapest rate</div>
+</div>
+
+<div style="position: absolute; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 14px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 6px; padding: 8px 12px; font-size: 12px; color: #4B5563">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 2px; background: #6B7280"></span>Input (into a gate)</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 2px; background: #4F46E5"></span>Output (YES / NO)</span>
+</div>
+</main>
+
+<aside aria-label="OR block settings" style="width: 380px; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">SELECTED BLOCK · LOGIC GATE</span>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: #F3F4F6; border-radius: 8px; padding: 3px">
+<button type="button" style="height: 34px; border: 0; background: transparent; border-radius: 6px; font: inherit; color: #4B5563">AND</button>
+<button type="button" style="height: 34px; border: 0; background: #1E1B4B; color: #FFFFFF; border-radius: 6px; font: inherit; font-weight: 600">OR</button>
+<button type="button" style="height: 34px; border: 0; background: transparent; border-radius: 6px; font: inherit; color: #4B5563">NOT</button>
+<button type="button" style="height: 34px; border: 0; background: transparent; border-radius: 6px; font: inherit; color: #4B5563">≥ N</button>
+</div>
+<span style="color: #4B5563; line-height: 1.5">OR gives <b>YES</b> when at least one input is YES. Switch the type any time, the lines stay.</span>
+<span style="font-weight: 500; color: #374151">Inputs (2)</span>
+<div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #E5E7EB; border-radius: 6px"><span style="color: #9CA3AF; letter-spacing: -2px">⋮⋮</span><span style="flex: 1">AND (fragile, weight)</span><span style="font-size: 11px; color: #6B7280">group</span></div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #E5E7EB; border-radius: 6px"><span style="color: #9CA3AF; letter-spacing: -2px">⋮⋮</span><span style="flex: 1">Box is Pallet</span><span style="font-size: 11px; color: #6B7280">condition</span></div>
+<button type="button" style="height: 34px; border: 1px dashed #A5B4FC; color: #4338CA; background: #FFFFFF; border-radius: 6px; font: inherit">+ Add input</button>
+<label style="display: flex; align-items: center; gap: 10px; color: #374151"><input type="checkbox" checked style="width: 18px; height: 18px; accent-color: #4F46E5">Stop early (skip the rest when result is known)</label>
+</section>
+
+<section style="background: #0F172A; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; color: #E2E8F0; flex: 1">
+<span style="font-size: 11px; font-weight: 600; color: #94A3B8; letter-spacing: 0.06em">SAME THING AS CODE</span>
+<pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.6; white-space: pre">{
+  <span style="color: #7DD3FC">"type"</span>: <span style="color: #86EFAC">"gate"</span>, <span style="color: #7DD3FC">"op"</span>: <span style="color: #86EFAC">"or"</span>,
+  <span style="color: #7DD3FC">"inputs"</span>: [
+    { <span style="color: #7DD3FC">"type"</span>: <span style="color: #86EFAC">"gate"</span>, <span style="color: #7DD3FC">"op"</span>: <span style="color: #86EFAC">"and"</span>,
+      <span style="color: #7DD3FC">"inputs"</span>: [
+        { <span style="color: #7DD3FC">"field"</span>: <span style="color: #86EFAC">"options.fragile"</span>,
+          <span style="color: #7DD3FC">"op"</span>: <span style="color: #86EFAC">"eq"</span>, <span style="color: #7DD3FC">"value"</span>: <span style="color: #86EFAC">true</span> },
+        { <span style="color: #7DD3FC">"field"</span>: <span style="color: #86EFAC">"weight"</span>,
+          <span style="color: #7DD3FC">"op"</span>: <span style="color: #86EFAC">"gt"</span>, <span style="color: #7DD3FC">"value"</span>: <span style="color: #FCD34D">10</span> } ] },
+    { <span style="color: #7DD3FC">"field"</span>: <span style="color: #86EFAC">"packaging"</span>,
+      <span style="color: #7DD3FC">"op"</span>: <span style="color: #86EFAC">"eq"</span>, <span style="color: #7DD3FC">"value"</span>: <span style="color: #86EFAC">"pallet"</span> }
+  ],
+  <span style="color: #7DD3FC">"yes"</span>: { <span style="color: #7DD3FC">"do"</span>: <span style="color: #86EFAC">"use_service"</span>, <span style="color: #7DD3FC">"carrier"</span>: <span style="color: #86EFAC">"freight"</span> },
+  <span style="color: #7DD3FC">"no"</span>:  { <span style="color: #7DD3FC">"do"</span>: <span style="color: #86EFAC">"select"</span>, <span style="color: #7DD3FC">"strategy"</span>: <span style="color: #86EFAC">"cheapest"</span> }
+}</pre>
+</section>
+</aside>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+steps: [
+{ n: '1', title: 'Drag an OR block', text: 'From LOGIC in the blocks list, drop "OR" on the canvas.' },
+{ n: '2', title: 'Plug in 2+ conditions', text: 'Draw a line from each condition into the left dot of the OR. A group (AND) can be an input too.' },
+{ n: '3', title: 'OR → then…', text: 'The OR has YES and NO exits like any condition. Connect them to an action, or to the next condition to keep going.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

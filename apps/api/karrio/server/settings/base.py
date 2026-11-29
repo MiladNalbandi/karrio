@@ -153,6 +153,11 @@ KARRIO_CONF = [
             "urls": "karrio.server.data.urls",
         },
         {
+            "app": "karrio.server.rule_builder",
+            "module": "karrio.server.rule_builder",
+            "urls": "karrio.server.rule_builder.urls",
+        },
+        {
             "app": "karrio.server.pricing",
             "module": "karrio.server.pricing",
         },

@@ -39,6 +39,7 @@ $KARRIO_TEST --failfast \
     karrio.server.providers.tests \
     karrio.server.proxy.tests \
     karrio.server.pricing.tests \
+    karrio.server.rule_builder.tests \
     karrio.server.manager.tests \
     karrio.server.events.tests \
     karrio.server.graph.tests \

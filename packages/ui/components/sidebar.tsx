@@ -14,6 +14,7 @@ import {
   BarChart3,
   Workflow,
   Package,
+  GitBranch,
 } from "lucide-react"
 
 
@@ -81,6 +82,12 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       url: "/shipping-rules",
       icon: Zap,
     }] : []),
+    {
+      title: "Rule Builder",
+      url: "/rule-builder",
+      icon: GitBranch,
+      badge: "NEW",
+    },
     ...(metadata?.WORKFLOW_MANAGEMENT ? [{
       title: "Workflows",
       url: "/workflows",

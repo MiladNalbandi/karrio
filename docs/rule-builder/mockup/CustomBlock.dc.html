@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build a custom block</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4338CA}a:hover{color:#312E81}
+</style>
+</helmet>
+<div style="width: 1440px; height: 940px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #111827; background: #F4F5F7; font-size: 13px">
+
+<header style="height: 64px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 12px; padding: 0 24px">
+<a href="Main.dc.html" style="color: #4B5563; text-decoration: none; height: 36px; display: flex; align-items: center; padding: 0 10px; border: 1px solid #D1D5DB; border-radius: 6px">← Back to builder</a>
+<div style="display: flex; flex-direction: column; margin-left: 8px">
+<span style="font-size: 11px; color: #6B7280">Rule Builder / My blocks / New</span>
+<span style="font-size: 17px; font-weight: 600">Build a custom block</span>
+</div>
+<div style="flex: 1"></div>
+<span style="font-size: 12px; color: #065F46; background: #D1FAE5; padding: 4px 10px; border-radius: 99px">Valid · 0 errors</span>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; background: #FFFFFF; border-radius: 6px; font: inherit">Cancel</button>
+<button type="button" style="height: 36px; padding: 0 16px; border: 0; background: #4F46E5; color: #FFFFFF; border-radius: 6px; font: inherit; font-weight: 600">Save to My blocks</button>
+</header>
+
+<div style="flex: 1; display: flex; gap: 20px; padding: 20px 24px; min-height: 0">
+
+<div style="flex: 1; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 5px; color: #374151; font-weight: 500">Block name
+<input value="Fragile &amp; oversized" style="height: 38px; box-sizing: border-box; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 10px; font: inherit; font-weight: 400">
+</label>
+<label style="display: flex; flex-direction: column; gap: 5px; color: #374151; font-weight: 500">Key (used in code)
+<input value="fragile_oversized" style="height: 38px; box-sizing: border-box; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px">
+</label>
+<label style="display: flex; flex-direction: column; gap: 5px; color: #374151; font-weight: 500">Block type
+<select style="height: 38px; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 8px; font: inherit; font-weight: 400"><option>Condition (YES / NO)</option></select>
+</label>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">COMPUTED FIELDS</span>
+<span style="font-size: 12px; color: #6B7280">Make a new value from parcel data</span>
+<div style="flex: 1"></div>
+<button type="button" style="height: 32px; padding: 0 12px; border: 1px dashed #A5B4FC; color: #4338CA; background: #EEF2FF; border-radius: 6px; font: inherit">+ Add field</button>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px; background: #FAFAFB">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6D28D9; background: #F5F3FF; padding: 3px 8px; border-radius: 4px">dim_weight</span>
+<span style="color: #6B7280">=</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; flex: 1">(length × width × depth) ÷ 5000</span>
+<span style="font-size: 12px; color: #6B7280">unit: kg</span>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px; background: #FAFAFB">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6D28D9; background: #F5F3FF; padding: 3px 8px; border-radius: 4px">longest_side</span>
+<span style="color: #6B7280">=</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; flex: 1">max(length, width, depth)</span>
+<span style="font-size: 12px; color: #6B7280">unit: cm</span>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">LOGIC</span>
+<span style="font-size: 12px; color: #6B7280">Block says YES when:</span>
+</div>
+
+<div style="border: 1px solid #C7D2FE; border-radius: 10px; padding: 12px; background: #F8F9FF; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #4F46E5; padding: 3px 8px; border-radius: 4px">ALL</span>
+<span style="font-size: 12px; color: #4B5563">of these are true</span>
+</div>
+<sc-for list="{{rowsA}}" as="r" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: 24px 1.4fr 0.8fr 1fr 0.6fr 32px; gap: 8px; align-items: center">
+<span style="color: #9CA3AF; letter-spacing: -2px">⋮⋮</span>
+<select style="height: 36px; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 8px; font: inherit; background: #FFFFFF"><option>{{r.field}}</option></select>
+<select style="height: 36px; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 8px; font: inherit; background: #FFFFFF"><option>{{r.op}}</option></select>
+<input value="{{r.value}}" style="height: 36px; box-sizing: border-box; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 10px; font: inherit">
+<select style="height: 36px; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 8px; font: inherit; background: #FFFFFF"><option>{{r.unit}}</option></select>
+<button type="button" aria-label="Remove row" style="width: 32px; height: 32px; border: 0; background: transparent; color: #9CA3AF; font: inherit; font-size: 16px">×</button>
+</div>
+</sc-for>
+
+<div style="margin-left: 32px; border: 1px solid #FCD34D; border-radius: 10px; padding: 12px; background: #FFFBEB; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px">
+<span style="font-size: 11px; font-weight: 700; color: #FFFFFF; background: #B45309; padding: 3px 8px; border-radius: 4px">ANY</span>
+<span style="font-size: 12px; color: #4B5563">of these are true</span>
+</div>
+<sc-for list="{{rowsB}}" as="r" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: 24px 1.4fr 0.8fr 1fr 0.6fr 32px; gap: 8px; align-items: center">
+<span style="color: #9CA3AF; letter-spacing: -2px">⋮⋮</span>
+<select style="height: 36px; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 8px; font: inherit; background: #FFFFFF"><option>{{r.field}}</option></select>
+<select style="height: 36px; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 8px; font: inherit; background: #FFFFFF"><option>{{r.op}}</option></select>
+<input value="{{r.value}}" style="height: 36px; box-sizing: border-box; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 10px; font: inherit">
+<select style="height: 36px; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 8px; font: inherit; background: #FFFFFF"><option>{{r.unit}}</option></select>
+<button type="button" aria-label="Remove row" style="width: 32px; height: 32px; border: 0; background: transparent; color: #9CA3AF; font: inherit; font-size: 16px">×</button>
+</div>
+</sc-for>
+</div>
+
+<div style="display: flex; gap: 8px">
+<button type="button" style="height: 34px; padding: 0 12px; border: 1px dashed #A5B4FC; color: #4338CA; background: #FFFFFF; border-radius: 6px; font: inherit">+ Condition</button>
+<button type="button" style="height: 34px; padding: 0 12px; border: 1px dashed #FCD34D; color: #92400E; background: #FFFFFF; border-radius: 6px; font: inherit">+ Group (AND / OR)</button>
+</div>
+</div>
+</section>
+</div>
+
+<aside style="width: 420px; display: flex; flex-direction: column; gap: 16px">
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">PREVIEW ON CANVAS</span>
+<div style="display: flex; justify-content: center; padding: 20px; border-radius: 8px; background-color: #F8FAFC; background-image: radial-gradient(#D1D5DB 1px, transparent 1px); background-size: 20px 20px">
+<div style="width: 250px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 2px solid #7C3AED; border-radius: 8px; box-shadow: 0 0 0 4px #EDE9FE">
+<div style="font-size: 10px; font-weight: 600; color: #6D28D9">CUSTOM · fragile_oversized</div>
+<div style="font-size: 15px; font-weight: 600; margin-top: 2px">Fragile &amp; oversized ?</div>
+<div style="display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; font-weight: 700"><span style="color: #4338CA">● YES</span><span style="color: #6B7280">NO ●</span></div>
+</div>
+</div>
+</section>
+
+<section style="background: #0F172A; border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; color: #E2E8F0">
+<div style="display: flex; align-items: center">
+<span style="font-size: 11px; font-weight: 600; color: #94A3B8; letter-spacing: 0.06em">GENERATED EXPRESSION</span>
+<div style="flex: 1"></div>
+<button type="button" style="height: 28px; padding: 0 10px; border: 1px solid #334155; color: #CBD5E1; background: transparent; border-radius: 5px; font: inherit; font-size: 12px">Copy</button>
+</div>
+<pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.7; white-space: pre-wrap"><span style="color: #C4B5FD">all</span>(
+  <span style="color: #7DD3FC">parcel.options.fragile</span> <span style="color: #F9A8D4">==</span> <span style="color: #86EFAC">true</span>,
+  <span style="color: #7DD3FC">parcel.weight</span> <span style="color: #F9A8D4">&gt;=</span> <span style="color: #FCD34D">2</span> <span style="color: #64748B">kg</span>,
+  <span style="color: #C4B5FD">any</span>(
+    <span style="color: #7DD3FC">dim_weight</span> <span style="color: #F9A8D4">&gt;</span> <span style="color: #FCD34D">20</span> <span style="color: #64748B">kg</span>,
+    <span style="color: #7DD3FC">longest_side</span> <span style="color: #F9A8D4">&gt;</span> <span style="color: #FCD34D">120</span> <span style="color: #64748B">cm</span>
+  )
+)</pre>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">TEST CASES</span>
+<sc-for list="{{tests}}" as="t" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid #E5E7EB; border-radius: 8px">
+<span style="flex: 1">{{t.name}}</span>
+<span style="font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; color: {{t.fg}}; background: {{t.bg}}">{{t.result}}</span>
+</div>
+</sc-for>
+<button type="button" style="height: 34px; border: 1px dashed #D1D5DB; color: #374151; background: #FFFFFF; border-radius: 6px; font: inherit">+ Add test parcel</button>
+</section>
+</aside>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+renderVals() {
+var yes = { fg: '#3730A3', bg: '#E0E7FF' };
+var no = { fg: '#374151', bg: '#F3F4F6' };
+return {
+rowsA: [
+{ field: 'Option: fragile', op: 'is', value: 'true', unit: '—' },
+{ field: 'Weight', op: '≥', value: '2', unit: 'kg' }
+],
+rowsB: [
+{ field: 'ƒ dim_weight', op: '>', value: '20', unit: 'kg' },
+{ field: 'ƒ longest_side', op: '>', value: '120', unit: 'cm' }
+],
+tests: [
+Object.assign({ name: 'Glass vase · 3 kg · 130 cm', result: 'YES' }, yes),
+Object.assign({ name: 'Book · 1 kg · 30 cm', result: 'NO' }, no),
+Object.assign({ name: 'TV · 12 kg · 110×70×20', result: 'YES' }, yes)
+]
+};
+}
+}
+</script>
+</body>
+</html>

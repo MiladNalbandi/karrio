@@ -6,7 +6,8 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --import ./tests/support/register.mjs --test tests/*.test.ts"
+    "test": "node --experimental-strip-types --disable-warning=ExperimentalWarning --import ./tests/support/register.mjs --test tests/*.test.ts",
+    "test:e2e:rule-builder": "node e2e/rule-builder/build.mjs && node --test e2e/rule-builder/rule-builder.e2e.cjs e2e/rule-builder/mockup.e2e.cjs"
   },
   "dependencies": {
     "@karrio/admin": "*",
@@ -15,6 +16,7 @@
     "@karrio/developers": "*",
     "@karrio/hooks": "*",
     "@karrio/lib": "*",
+    "@karrio/rule-engine": "*",
     "@karrio/types": "*",
     "@karrio/ui": "*",
     "axios": "1.13.2",
