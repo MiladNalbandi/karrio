@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rule Builder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4338CA}a:hover{color:#312E81}
+</style>
+</helmet>
+<div style="width: 1440px; height: 940px; box-sizing: border-box; display: flex; font-family: Inter, system-ui, sans-serif; color: #111827; background: #F4F5F7; font-size: 13px">
+
+<nav aria-label="Main" style="width: 220px; background: #FFFFFF; border-right: 1px solid #E5E7EB; padding: 20px 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+<div style="font-weight: 700; font-size: 16px; padding: 4px 10px 20px">karrio</div>
+<a href="#" style="padding: 9px 10px; border-radius: 6px; color: #374151; text-decoration: none">Shipments</a>
+<a href="#" style="padding: 9px 10px; border-radius: 6px; color: #374151; text-decoration: none">Orders</a>
+<a href="#" style="padding: 9px 10px; border-radius: 6px; color: #374151; text-decoration: none">Trackers</a>
+<a href="#" style="padding: 9px 10px; border-radius: 6px; color: #374151; text-decoration: none">Shipping Rules</a>
+<a href="#" style="padding: 9px 10px; border-radius: 6px; color: #3730A3; background: #EEF2FF; font-weight: 600; text-decoration: none; display: flex; justify-content: space-between">Rule Builder <span style="font-size: 10px; background: #4F46E5; color: #FFFFFF; border-radius: 4px; padding: 1px 6px">NEW</span></a>
+<a href="#" style="padding: 9px 10px; border-radius: 6px; color: #374151; text-decoration: none">Carriers</a>
+<a href="#" style="padding: 9px 10px; border-radius: 6px; color: #374151; text-decoration: none">Settings</a>
+</nav>
+
+<div style="flex: 1; display: flex; flex-direction: column; min-width: 0">
+
+<header style="height: 64px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 12px; padding: 0 24px">
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 11px; color: #6B7280">Rule Builder / Rules</span>
+<span style="font-size: 17px; font-weight: 600">Heavy &amp; big boxes</span>
+</div>
+<span style="margin-left: 8px; font-size: 11px; color: #065F46; background: #D1FAE5; padding: 3px 8px; border-radius: 99px">Active</span>
+<span style="font-size: 11px; color: #4B5563; background: #F3F4F6; padding: 3px 8px; border-radius: 99px">Priority 1</span>
+<div style="margin-left: 12px; display: flex; background: #F3F4F6; border-radius: 8px; padding: 3px">
+<span style="height: 30px; padding: 0 14px; display: flex; align-items: center; background: #FFFFFF; border-radius: 6px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08)">Visual</span>
+<a href="CodeView.dc.html" style="height: 30px; padding: 0 14px; display: flex; align-items: center; color: #4B5563; text-decoration: none; border-radius: 6px">Code</a>
+</div>
+<div style="flex: 1"></div>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; background: #FFFFFF; border-radius: 6px; font: inherit">Undo</button>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; background: #FFFFFF; border-radius: 6px; font: inherit">Run test</button>
+<button type="button" style="height: 36px; padding: 0 16px; border: 0; background: #4F46E5; color: #FFFFFF; border-radius: 6px; font: inherit; font-weight: 600">Save rule</button>
+</header>
+
+<div style="flex: 1; display: flex; min-height: 0">
+
+<aside aria-label="Blocks" style="width: 210px; background: #FFFFFF; border-right: 1px solid #E5E7EB; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">CONDITIONS · drag to canvas</div>
+<sc-for list="{{conditions}}" as="c" hint-placeholder-count="8">
+<div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #E5E7EB; border-radius: 6px; background: #FFFBEB; cursor: grab">
+<span style="width: 8px; height: 8px; border-radius: 2px; background: #D97706"></span>
+<span style="flex: 1">{{c.label}}</span>
+<span style="color: #9CA3AF; letter-spacing: -2px">⋮⋮</span>
+</div>
+</sc-for>
+<div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; margin-top: 14px; display: flex; justify-content: space-between">LOGIC <a href="LogicBlocks.dc.html" style="font-weight: 500; letter-spacing: 0">How?</a></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<span style="height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #064E3B; color: #FFFFFF; font-weight: 700; cursor: grab">AND</span>
+<span style="height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #1E1B4B; color: #FFFFFF; font-weight: 700; cursor: grab">OR</span>
+<span style="height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #7F1D1D; color: #FFFFFF; font-weight: 700; cursor: grab">NOT</span>
+</div>
+<div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; margin-top: 14px">MY BLOCKS</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #DDD6FE; border-radius: 6px; background: #F5F3FF; cursor: grab">
+<span style="width: 8px; height: 8px; border-radius: 2px; background: #7C3AED"></span>
+<span style="flex: 1">Fragile &amp; oversized</span>
+<span style="color: #9CA3AF; letter-spacing: -2px">⋮⋮</span>
+</div>
+<a href="CustomBlock.dc.html" style="display: flex; align-items: center; justify-content: center; height: 36px; border: 1px dashed #A78BFA; border-radius: 6px; color: #6D28D9; text-decoration: none; font-weight: 500">+ New custom block</a>
+<div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em; margin-top: 14px">ACTIONS</div>
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #E5E7EB; border-radius: 6px; background: #ECFDF5; cursor: grab">
+<span style="width: 8px; height: 8px; border-radius: 99px; background: #059669"></span>
+<span style="flex: 1">{{a.label}}</span>
+<span style="color: #9CA3AF; letter-spacing: -2px">⋮⋮</span>
+</div>
+</sc-for>
+</aside>
+
+<main aria-label="Canvas" style="flex: 1; position: relative; overflow: hidden; background-color: #F8FAFC; background-image: radial-gradient(#D1D5DB 1px, transparent 1px); background-size: 20px 20px">
+
+<div style="position: absolute; left: 330px; top: 40px; width: 120px; height: 40px; border-radius: 99px; background: #111827; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600">Start</div>
+<div style="position: absolute; left: 389px; top: 80px; width: 3px; height: 40px; background: #4F46E5"></div>
+
+<div style="position: absolute; left: 270px; top: 120px; width: 240px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 2px solid #4F46E5; border-radius: 8px; box-shadow: 0 0 0 4px #E0E7FF">
+<div style="font-size: 10px; font-weight: 600; color: #B45309">CONDITION · WEIGHT</div>
+<div style="font-size: 15px; font-weight: 600; margin-top: 2px">Weight &gt; 5 kg ?</div>
+</div>
+
+<div style="position: absolute; left: 389px; top: 182px; width: 3px; height: 38px; background: #4F46E5"></div>
+<div style="position: absolute; left: 170px; top: 218px; width: 220px; height: 3px; background: #4F46E5"></div>
+<div style="position: absolute; left: 390px; top: 219px; width: 220px; height: 1px; border-top: 2px dashed #9CA3AF"></div>
+<div style="position: absolute; left: 170px; top: 218px; width: 3px; height: 52px; background: #4F46E5"></div>
+<div style="position: absolute; left: 609px; top: 219px; width: 1px; height: 51px; border-left: 2px dashed #9CA3AF"></div>
+<span style="position: absolute; left: 182px; top: 232px; font-size: 11px; font-weight: 700; color: #FFFFFF; background: #4F46E5; padding: 2px 7px; border-radius: 4px">YES</span>
+<span style="position: absolute; left: 620px; top: 232px; font-size: 11px; font-weight: 700; color: #374151; background: #E5E7EB; padding: 2px 7px; border-radius: 4px">NO</span>
+
+<div style="position: absolute; left: 50px; top: 270px; width: 240px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 2px solid #4F46E5; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #B45309">CONDITION · DEPTH</div>
+<div style="font-size: 15px; font-weight: 600; margin-top: 2px">Depth &gt; 30 cm ?</div>
+</div>
+
+<div style="position: absolute; left: 490px; top: 270px; width: 240px; box-sizing: border-box; padding: 10px 12px; background: #FFFFFF; border: 1px solid #C4B5FD; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #6D28D9">CUSTOM · fragile_oversized</div>
+<div style="font-size: 15px; font-weight: 600; margin-top: 2px">Fragile &amp; oversized ?</div>
+</div>
+
+<div style="position: absolute; left: 169px; top: 332px; width: 3px; height: 38px; background: #4F46E5"></div>
+<div style="position: absolute; left: 80px; top: 369px; width: 90px; height: 3px; background: #4F46E5"></div>
+<div style="position: absolute; left: 170px; top: 370px; width: 90px; height: 1px; border-top: 2px dashed #9CA3AF"></div>
+<div style="position: absolute; left: 80px; top: 369px; width: 3px; height: 51px; background: #4F46E5"></div>
+<div style="position: absolute; left: 259px; top: 370px; width: 1px; height: 50px; border-left: 2px dashed #9CA3AF"></div>
+<span style="position: absolute; left: 90px; top: 382px; font-size: 11px; font-weight: 700; color: #FFFFFF; background: #4F46E5; padding: 2px 7px; border-radius: 4px">YES</span>
+<span style="position: absolute; left: 268px; top: 382px; font-size: 11px; font-weight: 700; color: #374151; background: #E5E7EB; padding: 2px 7px; border-radius: 4px">NO</span>
+
+<div style="position: absolute; left: 609px; top: 332px; width: 1px; height: 38px; border-left: 2px dashed #9CA3AF"></div>
+<div style="position: absolute; left: 520px; top: 370px; width: 180px; height: 1px; border-top: 2px dashed #9CA3AF"></div>
+<div style="position: absolute; left: 520px; top: 370px; width: 1px; height: 50px; border-left: 2px dashed #9CA3AF"></div>
+<div style="position: absolute; left: 699px; top: 370px; width: 1px; height: 50px; border-left: 2px dashed #9CA3AF"></div>
+<span style="position: absolute; left: 530px; top: 382px; font-size: 11px; font-weight: 700; color: #374151; background: #E5E7EB; padding: 2px 7px; border-radius: 4px">YES</span>
+<span style="position: absolute; left: 708px; top: 382px; font-size: 11px; font-weight: 700; color: #374151; background: #E5E7EB; padding: 2px 7px; border-radius: 4px">NO</span>
+
+<div style="position: absolute; left: 0px; top: 420px; width: 165px; box-sizing: border-box; padding: 10px 12px; background: #ECFDF5; border: 2px solid #4F46E5; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #047857">ACTION · USE CARRIER</div>
+<div style="font-size: 14px; font-weight: 600; margin-top: 2px">DHL Express</div>
+</div>
+<div style="position: absolute; left: 180px; top: 420px; width: 165px; box-sizing: border-box; padding: 10px 12px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #047857">ACTION · USE CARRIER</div>
+<div style="font-size: 14px; font-weight: 600; margin-top: 2px">UPS Ground</div>
+</div>
+<div style="position: absolute; left: 440px; top: 420px; width: 165px; box-sizing: border-box; padding: 10px 12px; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #047857">ACTION · STRATEGY</div>
+<div style="font-size: 14px; font-weight: 600; margin-top: 2px">Cheapest rate</div>
+</div>
+<div style="position: absolute; left: 620px; top: 420px; width: 165px; box-sizing: border-box; padding: 10px 12px; background: #FEF2F2; border: 1px solid #FECACA; border-radius: 8px">
+<div style="font-size: 10px; font-weight: 600; color: #B91C1C">ACTION · BLOCK</div>
+<div style="font-size: 14px; font-weight: 600; margin-top: 2px">Block USPS</div>
+</div>
+
+<div style="position: absolute; left: 470px; top: 560px; width: 260px; height: 120px; border: 2px dashed #A5B4FC; border-radius: 10px; background: #EEF2FF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #4338CA">
+<div style="padding: 8px 12px; background: #FFFBEB; border: 1px solid #FCD34D; border-radius: 6px; box-shadow: 0 8px 20px rgba(17,24,39,0.15); transform: rotate(-3deg); color: #111827">Box type</div>
+<span style="font-size: 12px">Drop here to add a step</span>
+</div>
+
+<div style="position: absolute; left: 16px; bottom: 16px; display: flex; gap: 6px">
+<button type="button" aria-label="Zoom out" style="width: 36px; height: 36px; border: 1px solid #D1D5DB; background: #FFFFFF; border-radius: 6px; font: inherit">−</button>
+<span style="height: 36px; padding: 0 10px; border: 1px solid #D1D5DB; background: #FFFFFF; border-radius: 6px; display: flex; align-items: center">100%</span>
+<button type="button" aria-label="Zoom in" style="width: 36px; height: 36px; border: 1px solid #D1D5DB; background: #FFFFFF; border-radius: 6px; font: inherit">+</button>
+<button type="button" style="height: 36px; padding: 0 12px; border: 1px solid #D1D5DB; background: #FFFFFF; border-radius: 6px; font: inherit">Fit view</button>
+</div>
+<div style="position: absolute; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 6px; padding: 8px 12px; font-size: 12px; color: #4B5563">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; height: 3px; background: #4F46E5"></span>Test path</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 18px; border-top: 2px dashed #9CA3AF"></span>Other path</span>
+</div>
+</main>
+
+<aside aria-label="Settings and test" style="width: 310px; background: #FFFFFF; border-left: 1px solid #E5E7EB; display: flex; flex-direction: column">
+<section style="padding: 16px; border-bottom: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">SELECTED BLOCK</div>
+<div style="font-size: 15px; font-weight: 600">Weight condition</div>
+<label style="display: flex; flex-direction: column; gap: 4px; color: #374151">Field
+<select style="height: 36px; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 8px; font: inherit"><option>Total parcel weight</option></select>
+</label>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; color: #374151">Operator
+<select style="height: 36px; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 6px; font: inherit"><option>&gt;</option></select>
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; color: #374151">Value
+<input value="5" style="height: 36px; box-sizing: border-box; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 8px; font: inherit; width: 100%">
+</label>
+<label style="display: flex; flex-direction: column; gap: 4px; color: #374151">Unit
+<select style="height: 36px; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 6px; font: inherit"><option>kg</option></select>
+</label>
+</div>
+<button type="button" style="height: 36px; border: 1px solid #FECACA; color: #B91C1C; background: #FFFFFF; border-radius: 6px; font: inherit">Delete block</button>
+</section>
+
+<section style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">TEST A PARCEL</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{testFields}}" as="f" hint-placeholder-count="6">
+<label style="display: flex; flex-direction: column; gap: 4px; color: #374151">{{f.label}}
+<input value="{{f.value}}" style="height: 36px; box-sizing: border-box; border: 1px solid #D1D5DB; border-radius: 6px; padding: 0 8px; font: inherit; width: 100%">
+</label>
+</sc-for>
+</div>
+<button type="button" style="height: 40px; border: 0; background: #4F46E5; color: #FFFFFF; border-radius: 6px; font: inherit; font-weight: 600">Run test</button>
+<div style="border: 1px solid #C7D2FE; background: #EEF2FF; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 11px; color: #4338CA; font-weight: 600">RESULT</div>
+<div style="font-size: 16px; font-weight: 700">DHL Express</div>
+<div style="font-size: 12px; color: #374151; line-height: 1.6">Start → Weight 7 kg &gt; 5 → YES<br>→ Depth 40 cm &gt; 30 → YES<br>→ Use DHL Express</div>
+</div>
+</section>
+</aside>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+conditions: ['Weight','Length','Width','Depth','Quantity','Box type','Country','Declared value'].map(function (l) { return { label: l }; }),
+actions: ['Use carrier','Cheapest rate','Fastest rate','Block service'].map(function (l) { return { label: l }; }),
+testFields: [
+{ label: 'Weight (kg)', value: '7' },
+{ label: 'Depth (cm)', value: '40' },
+{ label: 'Length (cm)', value: '50' },
+{ label: 'Width (cm)', value: '35' },
+{ label: 'Quantity', value: '2' },
+{ label: 'Box type', value: 'Large box' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

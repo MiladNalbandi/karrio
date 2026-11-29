@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rule as code</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4338CA}a:hover{color:#312E81}
+</style>
+</helmet>
+<div style="width: 1440px; height: 940px; box-sizing: border-box; display: flex; flex-direction: column; font-family: Inter, system-ui, sans-serif; color: #111827; background: #F4F5F7; font-size: 13px">
+
+<header style="height: 64px; background: #FFFFFF; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 12px; padding: 0 24px">
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 11px; color: #6B7280">Rule Builder / Rules</span>
+<span style="font-size: 17px; font-weight: 600">Heavy &amp; big boxes</span>
+</div>
+<div style="margin-left: 16px; display: flex; background: #F3F4F6; border-radius: 8px; padding: 3px">
+<a href="Main.dc.html" style="height: 30px; padding: 0 14px; display: flex; align-items: center; color: #4B5563; text-decoration: none; border-radius: 6px">Visual</a>
+<span style="height: 30px; padding: 0 14px; display: flex; align-items: center; background: #FFFFFF; border-radius: 6px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08)">Code</span>
+</div>
+<span style="font-size: 12px; color: #4B5563">Edits here update the canvas live</span>
+<div style="flex: 1"></div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4B5563; background: #F3F4F6; padding: 4px 8px; border-radius: 4px">v7 · schema karrio.rule/v1</span>
+<button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #D1D5DB; background: #FFFFFF; border-radius: 6px; font: inherit">Import JSON</button>
+<button type="button" style="height: 36px; padding: 0 16px; border: 0; background: #4F46E5; color: #FFFFFF; border-radius: 6px; font: inherit; font-weight: 600">Save rule</button>
+</header>
+
+<div style="flex: 1; display: grid; grid-template-columns: 1.05fr 1fr 360px; gap: 16px; padding: 16px 24px; min-height: 0">
+
+<section style="background: #0F172A; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; color: #E2E8F0">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid #1E293B">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FFFFFF; background: #1E293B; padding: 4px 10px; border-radius: 5px">rule.json</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #64748B; padding: 4px 10px">custom/fragile_oversized.json</span>
+<div style="flex: 1"></div>
+<span style="font-size: 11px; color: #86EFAC">● schema ok</span>
+</div>
+<pre style="margin: 0; padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.65; white-space: pre; overflow: hidden"><span style="color: #475569"> 1</span> {
+<span style="color: #475569"> 2</span>   <span style="color: #7DD3FC">"$schema"</span>: <span style="color: #86EFAC">"karrio.rule/v1"</span>,
+<span style="color: #475569"> 3</span>   <span style="color: #7DD3FC">"id"</span>: <span style="color: #86EFAC">"rule_heavy_big"</span>,
+<span style="color: #475569"> 4</span>   <span style="color: #7DD3FC">"priority"</span>: <span style="color: #FCD34D">1</span>,
+<span style="color: #475569"> 5</span>   <span style="color: #7DD3FC">"units"</span>: { <span style="color: #7DD3FC">"weight"</span>: <span style="color: #86EFAC">"kg"</span>, <span style="color: #7DD3FC">"dimension"</span>: <span style="color: #86EFAC">"cm"</span> },
+<span style="color: #475569"> 6</span>   <span style="color: #7DD3FC">"root"</span>: {
+<span style="color: #475569"> 7</span>     <span style="color: #7DD3FC">"type"</span>: <span style="color: #86EFAC">"condition"</span>, <span style="color: #7DD3FC">"id"</span>: <span style="color: #86EFAC">"n1"</span>,
+<span style="color: #475569"> 8</span>     <span style="color: #7DD3FC">"test"</span>: { <span style="color: #7DD3FC">"field"</span>: <span style="color: #86EFAC">"parcel.weight"</span>, <span style="color: #7DD3FC">"op"</span>: <span style="color: #86EFAC">"gt"</span>, <span style="color: #7DD3FC">"value"</span>: <span style="color: #FCD34D">5</span> },
+<span style="color: #475569"> 9</span>     <span style="color: #7DD3FC">"yes"</span>: {
+<span style="color: #475569">10</span>       <span style="color: #7DD3FC">"type"</span>: <span style="color: #86EFAC">"condition"</span>, <span style="color: #7DD3FC">"id"</span>: <span style="color: #86EFAC">"n2"</span>,
+<span style="color: #475569">11</span>       <span style="color: #7DD3FC">"test"</span>: { <span style="color: #7DD3FC">"field"</span>: <span style="color: #86EFAC">"parcel.depth"</span>, <span style="color: #7DD3FC">"op"</span>: <span style="color: #86EFAC">"gt"</span>, <span style="color: #7DD3FC">"value"</span>: <span style="color: #FCD34D">30</span> },
+<span style="color: #475569">12</span>       <span style="color: #7DD3FC">"yes"</span>: { <span style="color: #7DD3FC">"type"</span>: <span style="color: #86EFAC">"action"</span>, <span style="color: #7DD3FC">"do"</span>: <span style="color: #86EFAC">"use_service"</span>,
+<span style="color: #475569">13</span>                <span style="color: #7DD3FC">"carrier"</span>: <span style="color: #86EFAC">"dhl_express"</span>, <span style="color: #7DD3FC">"service"</span>: <span style="color: #86EFAC">"express_worldwide"</span> },
+<span style="color: #475569">14</span>       <span style="color: #7DD3FC">"no"</span>:  { <span style="color: #7DD3FC">"type"</span>: <span style="color: #86EFAC">"action"</span>, <span style="color: #7DD3FC">"do"</span>: <span style="color: #86EFAC">"use_service"</span>,
+<span style="color: #475569">15</span>                <span style="color: #7DD3FC">"carrier"</span>: <span style="color: #86EFAC">"ups"</span>, <span style="color: #7DD3FC">"service"</span>: <span style="color: #86EFAC">"ups_ground"</span> }
+<span style="color: #475569">16</span>     },
+<span style="color: #475569">17</span>     <span style="color: #7DD3FC">"no"</span>: {
+<span style="color: #475569">18</span>       <span style="color: #7DD3FC">"type"</span>: <span style="color: #86EFAC">"custom"</span>, <span style="color: #7DD3FC">"ref"</span>: <span style="color: #86EFAC">"fragile_oversized"</span>, <span style="color: #7DD3FC">"id"</span>: <span style="color: #86EFAC">"n3"</span>,
+<span style="color: #475569">19</span>       <span style="color: #7DD3FC">"yes"</span>: { <span style="color: #7DD3FC">"type"</span>: <span style="color: #86EFAC">"action"</span>, <span style="color: #7DD3FC">"do"</span>: <span style="color: #86EFAC">"block_service"</span>, <span style="color: #7DD3FC">"carrier"</span>: <span style="color: #86EFAC">"usps"</span> },
+<span style="color: #475569">20</span>       <span style="color: #7DD3FC">"no"</span>:  { <span style="color: #7DD3FC">"type"</span>: <span style="color: #86EFAC">"action"</span>, <span style="color: #7DD3FC">"do"</span>: <span style="color: #86EFAC">"select"</span>, <span style="color: #7DD3FC">"strategy"</span>: <span style="color: #86EFAC">"cheapest"</span> }
+<span style="color: #475569">21</span>     }
+<span style="color: #475569">22</span>   }
+<span style="color: #475569">23</span> }</pre>
+</section>
+
+<section style="background: #0F172A; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; color: #E2E8F0">
+<div style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid #1E293B">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #FFFFFF; background: #1E293B; padding: 4px 10px; border-radius: 5px">engine.ts</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #64748B; padding: 4px 10px">types.ts</span>
+<div style="flex: 1"></div>
+<span style="font-size: 11px; color: #94A3B8">pure · no side effects</span>
+</div>
+<pre style="margin: 0; padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.65; white-space: pre; overflow: hidden"><span style="color: #F9A8D4">type</span> <span style="color: #FCD34D">Node</span> = Condition | Custom | Action;
+
+<span style="color: #F9A8D4">type</span> <span style="color: #FCD34D">Trace</span> = { node: <span style="color: #FCD34D">string</span>; passed: <span style="color: #FCD34D">boolean</span> }[];
+
+<span style="color: #F9A8D4">export function</span> <span style="color: #C4B5FD">evaluate</span>(
+  node: Node, ctx: Ctx, trace: Trace = []
+): { action: Action; trace: Trace } {
+  <span style="color: #F9A8D4">if</span> (node.type === <span style="color: #86EFAC">"action"</span>)
+    <span style="color: #F9A8D4">return</span> { action: node, trace };
+
+  <span style="color: #F9A8D4">const</span> passed = node.type === <span style="color: #86EFAC">"custom"</span>
+    ? <span style="color: #C4B5FD">runBlock</span>(ctx.blocks[node.ref], ctx)
+    : <span style="color: #C4B5FD">compare</span>(<span style="color: #C4B5FD">read</span>(ctx, node.test.field),
+              node.test.op, node.test.value);
+
+  trace.<span style="color: #C4B5FD">push</span>({ node: node.id, passed });
+  <span style="color: #F9A8D4">return</span> <span style="color: #C4B5FD">evaluate</span>(passed ? node.yes : node.no,
+                  ctx, trace);
+}
+
+<span style="color: #64748B">// read(): normalises units first (lb→kg, in→cm)</span>
+<span style="color: #64748B">// runBlock(): computed fields → ALL / ANY groups</span>
+<span style="color: #64748B">// same file runs in browser (test) and API (live)</span></pre>
+</section>
+
+<div style="display: flex; flex-direction: column; gap: 16px; min-height: 0">
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">CHECKS</span>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 18px; height: 18px; border-radius: 99px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: {{c.fg}}; background: {{c.bg}}">{{c.icon}}</span>
+<span style="flex: 1">{{c.text}}</span>
+</div>
+</sc-for>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">USE FROM THE API</span>
+<pre style="margin: 0; padding: 10px 12px; background: #F8FAFC; border: 1px solid #E5E7EB; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; white-space: pre-wrap; color: #1F2937">POST /v1/rules/rule_heavy_big/evaluate
+{ "parcel": { "weight": 7, "depth": 40,
+  "weight_unit": "KG" } }
+
+→ 200 { "action": "use_service",
+  "service": "express_worldwide",
+  "trace": ["n1:yes", "n2:yes"] }</pre>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span style="font-size: 11px; font-weight: 600; color: #6B7280; letter-spacing: 0.06em">VERSION HISTORY</span>
+<sc-for list="{{versions}}" as="v" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #F3F4F6">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4338CA">{{v.tag}}</span>
+<span style="flex: 1; color: #374151">{{v.text}}</span>
+<span style="font-size: 11px; color: #6B7280">{{v.when}}</span>
+</div>
+</sc-for>
+</section>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":940}}'>
+class Component extends DCLogic {
+renderVals() {
+var ok = { icon: '✓', fg: '#065F46', bg: '#D1FAE5' };
+var warn = { icon: '!', fg: '#92400E', bg: '#FEF3C7' };
+return {
+checks: [
+Object.assign({ text: 'JSON matches schema karrio.rule/v1' }, ok),
+Object.assign({ text: 'Every condition has YES and NO' }, ok),
+Object.assign({ text: 'No loops in the tree' }, ok),
+Object.assign({ text: 'Carriers dhl_express, ups are connected' }, ok),
+Object.assign({ text: 'usps is not connected (block is a no-op)' }, warn)
+],
+versions: [
+{ tag: 'v7', text: 'Added custom block n3', when: 'now' },
+{ tag: 'v6', text: 'Depth limit 25 → 30 cm', when: '2 d ago' },
+{ tag: 'v5', text: 'Switched NO path to cheapest', when: '1 w ago' }
+]
+};
+}
+}
+</script>
+</body>
+</html>
