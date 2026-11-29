@@ -30,3 +30,4 @@ export {
   type GraphToRuleResult,
 } from "./graph.ts";
 export { runBlock, runBlockTests, gateText, suggestBlockKey, type BlockRun, type BlockTestCase, type BlockTestResult } from "./block.ts";
+export { formatRule, parseRuleText, ruleChecks, offsetToLineColumn, apiExample, type Check, type CheckStatus, type JsonSyntaxError, type ParseRuleResult } from "./code.ts";
