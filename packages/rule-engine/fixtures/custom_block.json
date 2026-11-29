@@ -1,0 +1,33 @@
+{
+  "name": "Custom block with computed fields (screen 2)",
+  "blocks": [{
+    "$schema": "karrio.block/v1", "key": "fragile_oversized", "name": "Fragile & oversized",
+    "computed": [
+      { "key": "dim_weight", "expr": "(length * width * depth) / 5000", "unit": "kg" },
+      { "key": "longest_side", "expr": "max(length, width, depth)", "unit": "cm" }
+    ],
+    "logic": { "type": "gate", "op": "or", "inputs": [
+      { "field": "dim_weight", "op": "gt", "value": 20 },
+      { "type": "gate", "op": "and", "inputs": [
+        { "field": "longest_side", "op": "gte", "value": 40, "unit": "in" },
+        { "field": "weight", "op": "lt", "value": 30 }
+      ] }
+    ] }
+  }],
+  "rule": {
+    "$schema": "karrio.rule/v1", "id": "rule_custom", "name": "Oversized",
+    "root": {
+      "type": "custom", "id": "cb", "ref": "fragile_oversized",
+      "yes": { "type": "action", "id": "a_freight", "do": "use_service", "carrier": "fedex", "service": "fedex_freight" },
+      "no": { "type": "action", "id": "a_cheapest", "do": "select", "strategy": "cheapest" }
+    }
+  },
+  "cases": [
+    { "name": "dim weight 24 kg", "ctx": { "parcel": { "length": 50, "width": 40, "depth": 60, "weight": 3 } },
+      "expected": { "action": "a_freight", "trace": [{ "node": "fragile_oversized.0", "passed": true }, { "node": "cb", "passed": true }, { "node": "a_freight", "passed": true }] } },
+    { "name": "long thin tube: 110 cm >= 40 in (101.6 cm)", "ctx": { "parcel": { "length": 110, "width": 10, "depth": 10, "weight": 2 } },
+      "expected": { "action": "a_freight", "trace": [{ "node": "fragile_oversized.0", "passed": false }, { "node": "fragile_oversized.1.0", "passed": true }, { "node": "fragile_oversized.1.1", "passed": true }, { "node": "fragile_oversized.1", "passed": true }, { "node": "cb", "passed": true }, { "node": "a_freight", "passed": true }] } },
+    { "name": "small box", "ctx": { "parcel": { "length": 10, "width": 10, "depth": 10, "weight": 1 } },
+      "expected": { "action": "a_cheapest", "trace": [{ "node": "fragile_oversized.0", "passed": false }, { "node": "fragile_oversized.1.0", "passed": false }, { "node": "fragile_oversized.1", "passed": false }, { "node": "cb", "passed": false }, { "node": "a_cheapest", "passed": true }] } }
+  ]
+}
