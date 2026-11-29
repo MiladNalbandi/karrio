@@ -11,6 +11,7 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   SidebarMenu,
+  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuSub,
@@ -30,6 +31,7 @@ export function NavMain({
     icon?: LucideIcon
     isActive?: boolean
     external?: boolean
+    badge?: string
     items?: {
       title: string
       url: string
@@ -110,6 +112,11 @@ export function NavMain({
                     </AppLink>
                   )}
                 </SidebarMenuButton>
+              )}
+              {item.badge && !item.items && (
+                <SidebarMenuBadge className="bg-primary/10 text-primary text-[10px] font-semibold">
+                  {item.badge}
+                </SidebarMenuBadge>
               )}
             </SidebarMenuItem>
           </Collapsible>
