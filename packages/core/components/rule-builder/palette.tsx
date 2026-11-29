@@ -1,6 +1,7 @@
 "use client";
 import { ACTIONS, CONDITION_FIELDS, DRAG_MIME, GATES, type BlockTemplate } from "./catalog";
 import type { BlockRecord } from "@karrio/hooks/rule-builder";
+import { AppLink } from "@karrio/ui/core/components/app-link";
 import { GripVertical } from "lucide-react";
 import React from "react";
 
@@ -56,12 +57,16 @@ export function Palette({ blocks, onAdd }: { blocks: BlockRecord[]; onAdd: (t: B
       <Group title="My blocks">
         {blocks.length === 0 && <p className="text-xs text-gray-500">No custom blocks yet.</p>}
         {blocks.map((b) => (
-          <Item key={b.key} label={b.name} tone="bg-sky-50 border-sky-200" onAdd={onAdd} template={{ kind: "custom", data: { ref: b.key } }} />
+          <div key={b.key} className="group relative">
+            <Item label={b.name} tone="bg-sky-50 border-sky-200" onAdd={onAdd} template={{ kind: "custom", data: { ref: b.key } }} />
+            <AppLink href={`/rule-builder/blocks/${b.key}`} className="absolute right-6 top-1.5 hidden text-[11px] text-indigo-600 hover:underline group-hover:block" data-testid={`rb-edit-block-${b.key}`}>
+              edit
+            </AppLink>
+          </div>
         ))}
-        {/* The custom block builder (mockup screen 2) ships in a follow-up ticket. */}
-        <span className="block cursor-not-allowed text-xs text-gray-400" title="The custom block builder is coming soon">
+        <AppLink href="/rule-builder/blocks/new" className="block text-xs text-indigo-600 hover:underline" data-testid="rb-new-block">
           + New custom block
-        </span>
+        </AppLink>
       </Group>
       <Group title="Actions">
         {ACTIONS.map((a) => (

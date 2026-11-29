@@ -29,3 +29,4 @@ export {
   type ActionData,
   type GraphToRuleResult,
 } from "./graph.ts";
+export { runBlock, runBlockTests, gateText, suggestBlockKey, type BlockRun, type BlockTestCase, type BlockTestResult } from "./block.ts";

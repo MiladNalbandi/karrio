@@ -93,6 +93,8 @@ export interface CustomBlock {
   description?: string;
   computed?: ComputedField[];
   logic: GateExpr;
+  /** Saved test parcels, shown in the block builder. Ignored by the engine. */
+  tests?: { name: string; ctx: EvaluationContext; expect?: boolean }[];
 }
 
 export interface Parcel {

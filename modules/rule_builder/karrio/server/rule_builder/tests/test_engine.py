@@ -189,3 +189,11 @@ class TestValidate(unittest.TestCase):
         })
         self.assertEqual(paths(b), ["$.key", "$.computed[0].expr", "$.computed[1].expr", "$.logic.inputs[0].ref"])
         self.assertIn('Expected ")"', b["errors"][1]["message"])
+
+    def test_block_tests(self):
+        base = {"$schema": "karrio.block/v1", "key": "bk", "name": "B",
+                "logic": {"type": "gate", "op": "and", "inputs": [{"field": "weight", "op": "gt", "value": 1}]}}
+        ok = engine.validate_block({**base, "tests": [{"name": "a", "ctx": {"parcel": {}}, "expect": True}]})
+        self.assertEqual(paths(ok), [])
+        bad = engine.validate_block({**base, "tests": [{"name": "", "ctx": {}, "expect": "yes"}, 5]})
+        self.assertEqual(paths(bad), ["$.tests[0].name", "$.tests[0].ctx", "$.tests[0].expect", "$.tests[1]"])

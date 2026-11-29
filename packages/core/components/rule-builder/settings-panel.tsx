@@ -91,7 +91,7 @@ function ConditionSettings({ data, onChange }: { data: ConditionData; onChange: 
   );
 }
 
-function GateSettings({ data, inputCount, onChange }: { data: GateData; inputCount: number; onChange: (d: GateData) => void }) {
+function GateSettings({ data, inputCount, inputLabels, code, onChange }: { data: GateData; inputCount: number; inputLabels: string[]; code?: string; onChange: (d: GateData) => void }) {
   return (
     <>
       <Field label="Gate type">
@@ -118,6 +118,20 @@ function GateSettings({ data, inputCount, onChange }: { data: GateData; inputCou
         {inputCount} input{inputCount === 1 ? "" : "s"} connected.{data.op === "not" && inputCount !== 1 ? " NOT needs exactly one input." : ""}
         {" "}The engine stops checking as soon as the answer is known.
       </p>
+      {inputLabels.length > 0 && (
+        <div className="space-y-1" data-testid="rb-gate-inputs">
+          <div className="text-xs text-gray-600">Inputs ({inputLabels.length}), top to bottom</div>
+          {inputLabels.map((l, i) => (
+            <div key={i} className="rounded border bg-gray-50 px-2 py-1 text-xs">{l}</div>
+          ))}
+        </div>
+      )}
+      <div className="space-y-1">
+        <div className="text-xs text-gray-600">Same thing as code</div>
+        <pre className="max-h-56 overflow-auto rounded bg-gray-900 p-2 text-[11px] text-gray-100" data-testid="rb-gate-code">
+          {code ?? "Connect the gate's inputs and YES / NO exits to see its code."}
+        </pre>
+      </div>
     </>
   );
 }
@@ -184,6 +198,8 @@ const TITLES: Record<string, string> = { condition: "Condition", gate: "Logic ga
 export function SettingsPanel({
   node,
   inputCount,
+  inputLabels = [],
+  code,
   blocks,
   carriers,
   onChange,
@@ -191,6 +207,8 @@ export function SettingsPanel({
 }: {
   node?: RuleRFNode;
   inputCount: number;
+  inputLabels?: string[];
+  code?: string;
   blocks: BlockRecord[];
   carriers: string[];
   onChange: (id: string, data: Record<string, unknown>) => void;
@@ -207,7 +225,7 @@ export function SettingsPanel({
         <div className="font-semibold">{TITLES[node.type]} <span className="font-mono text-xs text-gray-400">{node.id}</span></div>
       </div>
       {node.type === "condition" && <ConditionSettings key={node.id} data={node.data} onChange={change} />}
-      {node.type === "gate" && <GateSettings data={node.data} inputCount={inputCount} onChange={change} />}
+      {node.type === "gate" && <GateSettings data={node.data} inputCount={inputCount} inputLabels={inputLabels} code={code} onChange={change} />}
       {node.type === "custom" && <CustomSettings data={node.data} blocks={blocks} onChange={change} />}
       {node.type === "action" && <ActionSettings data={node.data} carriers={carriers} onChange={change} />}
       {node.type === "start" ? (
