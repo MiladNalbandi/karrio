@@ -66,6 +66,18 @@ export function starterRule(id: string): Rule {
   };
 }
 
+/** Find a node (or nested gate input) by id in a rule tree. */
+function findNode(node: unknown, id: string): unknown {
+  if (!node || typeof node !== "object") return undefined;
+  const n = node as Record<string, unknown>;
+  if (n.id === id) return n;
+  for (const child of [n.yes, n.no, ...(Array.isArray(n.inputs) ? n.inputs : [])]) {
+    const hit = findNode(child, id);
+    if (hit) return hit;
+  }
+  return undefined;
+}
+
 function newRuleId(): string {
   return `rule_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 }
@@ -271,7 +283,18 @@ function EditorCanvas({ record }: { record?: RuleRecord }) {
   }, [edges, nodes, result]);
 
   const selected = nodes.find((n) => n.id === selectedId);
-  const inputCount = edges.filter((e) => e.target === selectedId && e.targetHandle === "inputs").length;
+  const inputEdges = edges.filter((e) => e.target === selectedId && e.targetHandle === "inputs");
+  const inputCount = inputEdges.length;
+  const gateInfo = React.useMemo(() => {
+    if (selected?.type !== "gate") return { labels: [] as string[], code: undefined };
+    const byId = new Map(nodes.map((n) => [n.id, n]));
+    const sources = inputEdges.map((e) => byId.get(e.source)).filter((n): n is RuleRFNode => !!n);
+    sources.sort((a, b) => a.position.y - b.position.y || a.position.x - b.position.x);
+    const labels = sources.map((n) => nodeLabel(n, true).replace(/ → YES$/, ""));
+    const built = graphToRule(fromRF(nodes, edges), meta);
+    const found = built.rule ? findNode(built.rule.root, selected.id) : undefined;
+    return { labels, code: found ? JSON.stringify(found, null, 2) : undefined };
+  }, [selected, nodes, edges, meta, inputEdges]);
   const pathLabels = (result?.trace ?? [])
     .map((t) => ({ t, n: nodes.find((n) => n.id === t.node) }))
     .filter(({ n }) => n)
@@ -347,7 +370,7 @@ function EditorCanvas({ record }: { record?: RuleRecord }) {
           )}
         </main>
         <aside className="w-72 shrink-0 space-y-6 overflow-y-auto border-l bg-white p-4">
-          <SettingsPanel node={selected} inputCount={inputCount} blocks={blocks} carriers={carriers} onChange={updateData} onDelete={deleteNode} />
+          <SettingsPanel node={selected} inputCount={inputCount} inputLabels={gateInfo.labels} code={gateInfo.code} blocks={blocks} carriers={carriers} onChange={updateData} onDelete={deleteNode} />
           <TestPanel inputs={testInputs} onInputs={setTestInputs} onRun={runTest} result={result} pathLabels={pathLabels} error={testError} />
         </aside>
       </div>

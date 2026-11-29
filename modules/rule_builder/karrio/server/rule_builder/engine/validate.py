@@ -169,6 +169,23 @@ def validate_block(data: typing.Any, blocks: Blocks = None) -> dict:
         c.err("$.logic", "Must be a gate")
     else:
         _check_gate(logic, "$.logic", c, {}, known_blocks, set(), data.get("key"))
+    if "tests" in data:
+        tests = data["tests"]
+        if not isinstance(tests, list):
+            c.err("$.tests", "Must be a list")
+        else:
+            for i, t in enumerate(tests):
+                p = f"$.tests[{i}]"
+                if not _is_obj(t):
+                    c.err(p, "Must be an object")
+                    continue
+                if not _is_str(t.get("name")):
+                    c.err(f"{p}.name", "Required string")
+                ctx = t.get("ctx")
+                if not _is_obj(ctx) or not _is_obj(ctx.get("parcel")):
+                    c.err(f"{p}.ctx", "Must be an object with a parcel")
+                if "expect" in t and not isinstance(t["expect"], bool):
+                    c.err(f"{p}.expect", "Must be true or false")
     return c.result()
 
 

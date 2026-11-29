@@ -102,6 +102,16 @@ export function validateBlock(input: unknown, opts: Pick<ValidateOptions, "block
   const blocks = toMap(opts.blocks);
   if (!isObj(input.logic) || input.logic.type !== "gate") c.err("$.logic", "Must be a gate");
   else checkGate(input.logic, "$.logic", c, new Map(), blocks, new Set(), input.key as string);
+  if (input.tests !== undefined) {
+    if (!Array.isArray(input.tests)) c.err("$.tests", "Must be a list");
+    else input.tests.forEach((t, i) => {
+      const p = `$.tests[${i}]`;
+      if (!isObj(t)) { c.err(p, "Must be an object"); return; }
+      if (!isStr(t.name)) c.err(`${p}.name`, "Required string");
+      if (!isObj(t.ctx) || !isObj(t.ctx.parcel)) c.err(`${p}.ctx`, "Must be an object with a parcel");
+      if (t.expect !== undefined && typeof t.expect !== "boolean") c.err(`${p}.expect`, "Must be true or false");
+    });
+  }
   return result(c);
 }
 
