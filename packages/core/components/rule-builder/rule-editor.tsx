@@ -14,7 +14,10 @@ import {
 } from "@xyflow/react";
 import {
   evaluate,
+  formatRule,
   graphToRule,
+  parseRuleText,
+  ruleChecks,
   nextNodeId,
   ruleToGraph,
   tracedEdges,
@@ -26,14 +29,14 @@ import {
   type Rule,
   type RuleMeta,
 } from "@karrio/rule-engine";
-import { useCustomBlocks, useRule, useRuleMutation, type RuleRecord } from "@karrio/hooks/rule-builder";
+import { useCustomBlocks, useRule, useRuleMutation, useRuleVersions, type RuleRecord, type RuleVersionRecord } from "@karrio/hooks/rule-builder";
 import { useCarrierConnections } from "@karrio/hooks/user-connection";
 import { AppLink } from "@karrio/ui/core/components/app-link";
 import { Button } from "@karrio/ui/components/ui/button";
 import { Switch } from "@karrio/ui/components/ui/switch";
 import { Input } from "@karrio/ui/components/ui/input";
 import { toast } from "@karrio/ui/hooks/use-toast";
-import { Play, Save, Undo2 } from "lucide-react";
+import { Code2, Play, Save, Undo2, Upload, Workflow } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { DEFAULT_TEST_INPUTS, toContext, type TestInputs } from "./test-context";
 import { TestPanel } from "./test-panel";
@@ -41,6 +44,7 @@ import { describeAction, describeGate, describeTest, DRAG_MIME, type BlockTempla
 import { canConnect, fromRF, makeEdge, toRFEdges, toRFNodes } from "./adapter";
 import type { RuleRFEdge, RuleRFNode } from "./types";
 import { SettingsPanel } from "./settings-panel";
+import { CodeView } from "./code-view";
 import { NODE_TYPES } from "./nodes";
 import { Palette } from "./palette";
 import React from "react";
@@ -144,6 +148,10 @@ function EditorCanvas({ record }: { record?: RuleRecord }) {
   const [result, setResult] = React.useState<EvaluationResult>();
   const [testError, setTestError] = React.useState<string>();
   const history = React.useRef<{ nodes: RuleRFNode[]; edges: RuleRFEdge[] }[]>([]);
+  const [view, setView] = React.useState<"visual" | "code">("visual");
+  const [codeText, setCodeText] = React.useState("");
+  const { versions } = useRuleVersions(record?.id);
+  const importInput = React.useRef<HTMLInputElement>(null);
 
   const blockMap = React.useMemo<Record<string, CustomBlock>>(() => Object.fromEntries(blocks.map((b) => [b.key, b.block])), [blocks]);
   const carriers = React.useMemo(
@@ -151,6 +159,9 @@ function EditorCanvas({ record }: { record?: RuleRecord }) {
     [user_connections],
   );
   const blockNames = React.useMemo(() => Object.fromEntries(blocks.map((b) => [b.key, b.name])), [blocks]);
+  const validateOpts = React.useMemo(() => ({ blocks: blockMap, connectedCarriers: carriers.length ? carriers : undefined }), [blockMap, carriers]);
+  const parsed = React.useMemo(() => parseRuleText(codeText, validateOpts), [codeText, validateOpts]);
+  const checks = React.useMemo(() => ruleChecks(parsed, validateOpts), [parsed, validateOpts]);
 
   /** Snapshot the graph before a structural change so it can be undone. */
   const remember = React.useCallback(() => {
@@ -215,8 +226,69 @@ function EditorCanvas({ record }: { record?: RuleRecord }) {
     clearTrace();
   };
 
+  /** Replace canvas and settings with a rule document (Code view edits, version restore, import). */
+  const loadRule = React.useCallback(
+    (rule: Rule) => {
+      const graph = ruleToGraph(rule);
+      setMeta({ id: rule.id, name: rule.name, priority: rule.priority ?? 1, is_active: rule.is_active ?? true, units: rule.units });
+      setNodes(toRFNodes(graph));
+      setEdges(toRFEdges(graph));
+      setSelectedId(undefined);
+      clearTrace();
+    },
+    [setNodes, setEdges, clearTrace],
+  );
+
+  const onCodeText = (text: string) => {
+    setCodeText(text);
+    const next = parseRuleText(text, validateOpts);
+    if (next.ok) {
+      remember();
+      loadRule(next.rule);
+    }
+  };
+
+  const showCode = () => {
+    if (view === "code") return;
+    const built = graphToRule(fromRF(flow.getNodes(), flow.getEdges()), meta);
+    if (!built.rule) {
+      setIssues({ errors: built.errors, warnings: built.warnings });
+      toast({ variant: "destructive", title: "Cannot show code", description: "Fix the canvas problems first." });
+      return;
+    }
+    setCodeText(formatRule(built.rule));
+    setView("code");
+  };
+
+  const showVisual = () => {
+    if (view === "visual") return;
+    if (!parsed.ok) {
+      toast({ variant: "destructive", title: "JSON has errors", description: "Fix the checks before going back to the canvas." });
+      return;
+    }
+    setView("visual");
+    window.setTimeout(() => flow.fitView(), 0);
+  };
+
+  const restoreVersion = (v: RuleVersionRecord) => {
+    const text = formatRule(v.rule);
+    onCodeText(text);
+    toast({ title: `Loaded v${v.version}`, description: "Save the rule to keep this version." });
+  };
+
+  const importJson = async (file?: File) => {
+    if (!file) return;
+    const text = await file.text();
+    if (view !== "code") setView("code");
+    onCodeText(text);
+  };
+
   /** Build the rule document from the canvas and run local checks. */
   const compile = (): Rule | null => {
+    if (view === "code") {
+      setIssues({ errors: parsed.errors, warnings: parsed.warnings });
+      return parsed.ok ? parsed.rule : null;
+    }
     const built = graphToRule(fromRF(flow.getNodes(), flow.getEdges()), meta);
     if (!built.rule) {
       setIssues({ errors: built.errors, warnings: built.warnings });
@@ -308,20 +380,34 @@ function EditorCanvas({ record }: { record?: RuleRecord }) {
           <div className="text-xs text-gray-500">
             <AppLink href="/rule-builder" className="hover:underline">Rule Builder</AppLink> / Rules
           </div>
-          <Input aria-label="Rule name" className="h-8 w-64 font-semibold" value={meta.name} onChange={(e) => setMeta({ ...meta, name: e.target.value })} />
+          <Input aria-label="Rule name" disabled={view === "code"} className="h-8 w-64 font-semibold" value={meta.name} onChange={(e) => setMeta({ ...meta, name: e.target.value })} />
         </div>
         <label className="flex items-center gap-2 text-sm">
-          <Switch aria-label="Active" checked={meta.is_active ?? true} onCheckedChange={(v) => setMeta({ ...meta, is_active: v })} /> Active
+          <Switch aria-label="Active" disabled={view === "code"} checked={meta.is_active ?? true} onCheckedChange={(v) => setMeta({ ...meta, is_active: v })} /> Active
         </label>
         <label className="flex items-center gap-2 text-sm">
           Priority
-          <Input aria-label="Priority" type="number" min={1} className="h-8 w-16" value={meta.priority ?? 1} onChange={(e) => setMeta({ ...meta, priority: Math.max(1, Number(e.target.value) || 1) })} />
+          <Input aria-label="Priority" disabled={view === "code"} type="number" min={1} className="h-8 w-16" value={meta.priority ?? 1} onChange={(e) => setMeta({ ...meta, priority: Math.max(1, Number(e.target.value) || 1) })} />
         </label>
+        <div className="inline-flex rounded-md border p-0.5 text-sm" role="tablist" aria-label="Editor view">
+          <button role="tab" aria-selected={view === "visual"} data-testid="rb-view-visual" onClick={showVisual} className={`flex items-center gap-1 rounded px-2 py-1 ${view === "visual" ? "bg-indigo-600 text-white" : "text-gray-600"}`}>
+            <Workflow className="h-4 w-4" /> Visual
+          </button>
+          <button role="tab" aria-selected={view === "code"} data-testid="rb-view-code" onClick={showCode} className={`flex items-center gap-1 rounded px-2 py-1 ${view === "code" ? "bg-indigo-600 text-white" : "text-gray-600"}`}>
+            <Code2 className="h-4 w-4" /> Code
+          </button>
+        </div>
+        {view === "code" && <span className="text-xs text-gray-500">Edits here update the canvas live</span>}
         <div className="ml-auto flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={undo} disabled={history.current.length === 0} title="Undo">
+          {record && <span className="text-xs text-gray-500">v{record.version} · schema karrio.rule/v1</span>}
+          <input ref={importInput} type="file" accept="application/json,.json" className="hidden" data-testid="rb-import-file" onChange={(e) => { void importJson(e.target.files?.[0]); e.target.value = ""; }} />
+          <Button variant="outline" size="sm" onClick={() => importInput.current?.click()}>
+            <Upload className="mr-1 h-4 w-4" /> Import JSON
+          </Button>
+          <Button variant="outline" size="sm" onClick={undo} disabled={view === "code" || history.current.length === 0} title="Undo">
             <Undo2 className="mr-1 h-4 w-4" /> Undo
           </Button>
-          <Button variant="outline" size="sm" onClick={runTest} data-testid="rb-run-test">
+          <Button variant="outline" size="sm" onClick={runTest} disabled={view === "code"} data-testid="rb-run-test">
             <Play className="mr-1 h-4 w-4" /> Run test
           </Button>
           <Button size="sm" onClick={save} disabled={saving} data-testid="rb-save">
@@ -329,6 +415,9 @@ function EditorCanvas({ record }: { record?: RuleRecord }) {
           </Button>
         </div>
       </header>
+      {view === "code" ? (
+        <CodeView text={codeText} onText={onCodeText} parsed={parsed} checks={checks} ruleId={record?.id} versions={versions} onRestore={restoreVersion} />
+      ) : (
       <div className="flex min-h-0 flex-1">
         <Palette blocks={blocks} onAdd={(t) => addBlock(t)} />
         <main className="relative flex min-w-0 flex-1 flex-col">
@@ -374,6 +463,7 @@ function EditorCanvas({ record }: { record?: RuleRecord }) {
           <TestPanel inputs={testInputs} onInputs={setTestInputs} onRun={runTest} result={result} pathLabels={pathLabels} error={testError} />
         </aside>
       </div>
+      )}
     </div>
   );
 }
