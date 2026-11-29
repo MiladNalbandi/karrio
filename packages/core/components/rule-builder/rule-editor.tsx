@@ -46,6 +46,7 @@ import type { RuleRFEdge, RuleRFNode } from "./types";
 import { SettingsPanel } from "./settings-panel";
 import { CodeView } from "./code-view";
 import { NODE_TYPES } from "./nodes";
+import { PathLegend, ZoomLevel } from "./canvas-legend";
 import { Palette } from "./palette";
 import React from "react";
 
@@ -445,6 +446,8 @@ function EditorCanvas({ record }: { record?: RuleRecord }) {
             >
               <Background gap={16} />
               <Controls showInteractive={false} />
+              <ZoomLevel />
+              <PathLegend />
             </ReactFlow>
           </div>
           {(issues.errors.length > 0 || issues.warnings.length > 0) && (
