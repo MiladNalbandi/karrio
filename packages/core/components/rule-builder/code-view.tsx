@@ -36,24 +36,24 @@ export function CodeView({ text, onText, parsed, checks, ruleId, versions, onRes
 
   return (
     <div className="flex min-h-0 flex-1" data-testid="rb-code-view">
-      <section className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center gap-2 border-b bg-gray-50 px-3 py-1 text-xs">
-          <span className="font-mono">rule.json</span>
+      <section className="flex min-w-0 flex-1 flex-col bg-gray-900 text-gray-100">
+        <div className="flex items-center gap-2 border-b border-gray-700 bg-gray-900 px-3 py-1.5 text-xs">
+          <span className="rounded bg-gray-800 px-2 py-0.5 font-mono text-gray-100">rule.json</span>
           <span className={`ml-auto rounded px-2 py-0.5 ${parsed.ok ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-700"}`} data-testid="rb-code-status">
             ● {parsed.ok ? "schema ok" : errorLine ? `syntax error · line ${errorLine}` : `${parsed.errors.length} error(s)`}
           </span>
         </div>
         <div className="flex min-h-0 flex-1 overflow-hidden font-mono text-xs">
-          <pre ref={gutter} aria-hidden className="m-0 select-none overflow-hidden bg-gray-50 px-2 py-2 font-mono text-xs text-right text-gray-400">
+          <pre ref={gutter} aria-hidden className="m-0 select-none overflow-hidden bg-gray-900 px-2 py-2 font-mono text-xs text-right text-gray-500">
             {Array.from({ length: lines }, (_, i) => (
-              <div key={i} style={{ lineHeight: "1rem", fontSize: "12px" }} className={errorLine === i + 1 ? "bg-red-200 text-red-700" : undefined}>{i + 1}</div>
+              <div key={i} style={{ lineHeight: "1rem", fontSize: "12px" }} className={errorLine === i + 1 ? "bg-red-900 text-red-200" : undefined}>{i + 1}</div>
             ))}
           </pre>
           <textarea
             aria-label="Rule JSON"
             data-testid="rb-code-editor"
             spellCheck={false}
-            className="min-h-0 flex-1 resize-none whitespace-pre p-2 font-mono text-xs outline-none"
+            className="min-h-0 flex-1 resize-none whitespace-pre border-0 bg-gray-900 p-2 font-mono text-xs text-gray-100 caret-white outline-none focus:ring-0"
             style={{ lineHeight: "1rem", fontSize: "12px" }}
             value={text}
             onChange={(e) => onText(e.target.value)}

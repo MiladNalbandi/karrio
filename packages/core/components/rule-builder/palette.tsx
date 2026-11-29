@@ -1,5 +1,5 @@
 "use client";
-import { ACTIONS, CONDITION_FIELDS, DRAG_MIME, GATES, type BlockTemplate } from "./catalog";
+import { ACTIONS, CONDITION_FIELDS, DRAG_MIME, GATES, GATE_TONE, type BlockTemplate } from "./catalog";
 import type { BlockRecord } from "@karrio/hooks/rule-builder";
 import { AppLink } from "@karrio/ui/core/components/app-link";
 import { GripVertical } from "lucide-react";
@@ -22,7 +22,7 @@ function Item({ label, template, onAdd, tone }: { label: string; template: Block
       className={`flex cursor-grab items-center justify-between rounded-md border px-2 py-1.5 text-sm hover:shadow-sm ${tone}`}
     >
       <span>{label}</span>
-      <GripVertical className="h-3.5 w-3.5 text-gray-400" />
+      <GripVertical className="h-3.5 w-3.5 opacity-50" />
     </div>
   );
 }
@@ -50,7 +50,7 @@ export function Palette({ blocks, onAdd }: { blocks: BlockRecord[]; onAdd: (t: B
       <Group title="Logic" extra={<span title="Connect 2 or more conditions to the left dot of a gate, then use its YES / NO exits." className="cursor-help normal-case text-indigo-600">How?</span>}>
         <div className="grid grid-cols-2 gap-1.5">
           {GATES.map((g) => (
-            <Item key={g.op} label={g.label} tone="bg-amber-50 border-amber-200 font-mono" onAdd={onAdd} template={{ kind: "gate", data: g.op === "at_least" ? { op: g.op, n: 2 } : { op: g.op } }} />
+            <Item key={g.op} label={g.label} tone={`${GATE_TONE[g.op]} justify-center font-semibold`} onAdd={onAdd} template={{ kind: "gate", data: g.op === "at_least" ? { op: g.op, n: 2 } : { op: g.op } }} />
           ))}
         </div>
       </Group>

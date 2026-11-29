@@ -89,6 +89,24 @@ export function describeGate(data: GateData): string {
   return GATES.find((g) => g.op === data.op)?.label ?? data.op;
 }
 
+/** Short subtitle shown under the gate label on the canvas (mockup screen 4). */
+export function gateSubtitle(data: GateData): string {
+  switch (data.op) {
+    case "and": return "all inputs YES";
+    case "or": return "any input is YES";
+    case "not": return "flips the answer";
+    default: return `${data.n ?? "N"} or more inputs YES`;
+  }
+}
+
+/** Tile colours per gate type, shared by the palette and the canvas node. */
+export const GATE_TONE: Record<GateOp, string> = {
+  and: "bg-emerald-900 border-emerald-900 text-white",
+  or: "bg-indigo-950 border-indigo-950 text-white",
+  not: "bg-red-900 border-red-900 text-white",
+  at_least: "bg-slate-700 border-slate-700 text-white",
+};
+
 export function describeAction(data: ActionData): { title: string; label: string } {
   if (data.do === "select") return { title: "Strategy", label: data.strategy === "fastest" ? "Fastest rate" : "Cheapest rate" };
   const target = [data.carrier || "Choose a carrier", data.service].filter(Boolean).join(" · ");

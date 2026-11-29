@@ -1,6 +1,6 @@
 "use client";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
-import { describeAction, describeGate, describeTest, fieldLabel } from "./catalog";
+import { GATE_TONE, describeAction, describeGate, describeTest, fieldLabel, gateSubtitle } from "./catalog";
 import type { ActionRFNode, ConditionRFNode, CustomRFNode, GateRFNode, StartRFNode, ViewState } from "./types";
 import { cn } from "@karrio/ui/lib/utils";
 import React from "react";
@@ -74,12 +74,24 @@ export function ConditionNode({ data, selected, id }: NodeProps<ConditionRFNode>
 
 export function GateNode({ data, selected, id }: NodeProps<GateRFNode>) {
   return (
-    <Shell testId={`rb-node-${id}`} view={data} selected={selected} accent="#F59E0B" kicker="Logic gate">
+    <div
+      data-testid={`rb-node-${id}`}
+      data-traced={data.traced === undefined ? undefined : String(data.traced)}
+      title="Logic gate"
+      className={cn(
+        "min-w-[150px] rounded-xl border px-5 py-3 text-center shadow-md transition-shadow",
+        GATE_TONE[data.op],
+        selected && "ring-2 ring-indigo-400 ring-offset-2",
+        data.traced !== undefined && "ring-2 ring-emerald-400 ring-offset-2",
+        data.hasError && "ring-2 ring-red-500 ring-offset-2",
+      )}
+    >
       <Handle type="target" id="in" position={Position.Top} className={cn(handleClass, "!bg-indigo-500")} />
       <Handle type="target" id="inputs" position={Position.Left} className={cn(handleClass, "!h-6 !rounded-sm !bg-amber-500")} title="Inputs" />
-      <span className="font-mono">{describeGate(data)}</span>
+      <div className="text-lg font-bold leading-tight">{describeGate(data)}</div>
+      <div className="text-[11px] opacity-80">{gateSubtitle(data)}</div>
       <BranchHandles />
-    </Shell>
+    </div>
   );
 }
 

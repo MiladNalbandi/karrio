@@ -25,7 +25,7 @@ import { EMPTY_TEST_PARCEL, caseToForm, describeCase, formToCase, type TestParce
 import React from "react";
 
 const UNITS: Unit[] = ["kg", "lb", "oz", "g", "cm", "in", "mm"];
-const selectClass = "h-9 rounded-md border border-input bg-background px-2 text-sm";
+const selectClass = "h-9 rounded-md border border-input bg-background py-0 pl-2 pr-7 text-sm";
 
 /** Starter block: the mockup example, so a new user sees how the parts fit together. */
 export function starterBlock(): CustomBlock {
@@ -71,7 +71,8 @@ export function BlockEditor({ blockKey }: { blockKey: string }) {
   const { query, blocks } = useCustomBlocks();
   const record = blocks.find((b) => b.key === blockKey);
 
-  if (!isNew && query?.isLoading) return <div className="p-6 text-sm text-gray-500">Loading block…</div>;
+  // Wait for the list even for a new block: the starter key must avoid keys that are already used.
+  if (query?.isLoading) return <div className="p-6 text-sm text-gray-500">Loading block…</div>;
   if (!isNew && !record) {
     return (
       <div className="p-6 text-sm">
@@ -263,7 +264,7 @@ function BlockForm({ record, others }: { record?: BlockRecord; others: BlockReco
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <label className="flex items-center gap-1"><input type="checkbox" aria-label="Test fragile" checked={t.fragile} onChange={(e) => setTest(i, { fragile: e.target.checked })} /> fragile</label>
                     <Input aria-label="Test country" placeholder="country" className="h-7 w-20 text-xs" value={t.country_code} onChange={(e) => setTest(i, { country_code: e.target.value })} />
-                    <select aria-label="Expected" className="h-7 rounded border px-1" value={t.expect} onChange={(e) => setTest(i, { expect: e.target.value as TestParcelForm["expect"] })}>
+                    <select aria-label="Expected" className="h-7 rounded border py-0 pl-1 pr-7 text-xs" value={t.expect} onChange={(e) => setTest(i, { expect: e.target.value as TestParcelForm["expect"] })}>
                       <option value="">expect: any</option>
                       <option value="yes">expect: YES</option>
                       <option value="no">expect: NO</option>

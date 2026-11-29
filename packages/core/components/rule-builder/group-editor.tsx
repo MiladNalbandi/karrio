@@ -6,7 +6,7 @@ import { Input } from "@karrio/ui/components/ui/input";
 import { Plus, X } from "lucide-react";
 import React from "react";
 
-const selectClass = "h-8 rounded-md border border-input bg-background px-2 text-sm";
+const selectClass = "h-8 rounded-md border border-input bg-background py-0 pl-2 pr-7 text-sm";
 const UNITS: Unit[] = ["kg", "lb", "oz", "g", "cm", "in", "mm"];
 
 /** A field a block row can test: parcel fields, options and the block's own computed fields. */

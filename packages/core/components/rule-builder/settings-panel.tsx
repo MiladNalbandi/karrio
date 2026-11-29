@@ -9,7 +9,7 @@ import type { RuleRFNode } from "./types";
 import { Trash2 } from "lucide-react";
 import React from "react";
 
-const selectClass = "h-9 w-full rounded-md border border-input bg-background px-2 text-sm";
+const selectClass = "h-9 w-full rounded-md border border-input bg-background py-0 pl-2 pr-7 text-sm";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
