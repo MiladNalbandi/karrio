@@ -15,5 +15,6 @@ djangorestframework-stubs
 -e ./modules/orders
 -e ./modules/proxy
 -e ./modules/pricing
+-e ./modules/rule_builder
 -e ./modules/documents
 -e ./modules/admin
