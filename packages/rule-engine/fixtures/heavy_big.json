@@ -1,0 +1,30 @@
+{
+  "name": "Heavy & big boxes (screen 3 example) with unit normalisation",
+  "rule": {
+    "$schema": "karrio.rule/v1", "id": "rule_heavy_big", "name": "Heavy & big boxes", "priority": 1, "is_active": true,
+    "units": { "weight": "kg", "dimension": "cm" },
+    "root": {
+      "type": "condition", "id": "c_weight", "test": { "field": "parcel.weight", "op": "gt", "value": 5 },
+      "yes": {
+        "type": "condition", "id": "c_depth", "test": { "field": "parcel.depth", "op": "gt", "value": 30 },
+        "yes": { "type": "action", "id": "a_freight", "do": "use_service", "carrier": "fedex", "service": "fedex_freight" },
+        "no": { "type": "action", "id": "a_ups", "do": "use_service", "carrier": "ups", "service": "ups_ground" }
+      },
+      "no": {
+        "type": "condition", "id": "c_country", "test": { "field": "recipient.country_code", "op": "in", "value": ["CA", "MX"] },
+        "yes": { "type": "action", "id": "a_block_usps", "do": "block_service", "carrier": "usps" },
+        "no": { "type": "action", "id": "a_cheapest", "do": "select", "strategy": "cheapest" }
+      }
+    }
+  },
+  "cases": [
+    { "name": "heavy and deep", "ctx": { "parcel": { "weight": 12, "depth": 40 } },
+      "expected": { "action": "a_freight", "trace": [{ "node": "c_weight", "passed": true }, { "node": "c_depth", "passed": true }, { "node": "a_freight", "passed": true }] } },
+    { "name": "12 lb is 5.44 kg (heavy), 10 in is 25.4 cm (not deep)", "ctx": { "parcel": { "weight": 12, "weight_unit": "lb", "height": 10, "dimension_unit": "in" } },
+      "expected": { "action": "a_ups", "trace": [{ "node": "c_weight", "passed": true }, { "node": "c_depth", "passed": false }, { "node": "a_ups", "passed": true }] } },
+    { "name": "light to Canada", "ctx": { "parcel": { "weight": 2000, "weight_unit": "g" }, "recipient": { "country_code": "CA" } },
+      "expected": { "action": "a_block_usps", "trace": [{ "node": "c_weight", "passed": false }, { "node": "c_country", "passed": true }, { "node": "a_block_usps", "passed": true }] } },
+    { "name": "missing data falls to no", "ctx": { "parcel": {} },
+      "expected": { "action": "a_cheapest", "trace": [{ "node": "c_weight", "passed": false }, { "node": "c_country", "passed": false }, { "node": "a_cheapest", "passed": true }] } }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "(fragile AND heavy) OR pallet, then NOT / at_least (screen 4)",
+  "rule": {
+    "$schema": "karrio.rule/v1", "id": "rule_gates", "name": "Gates", "units": { "weight": "lb", "dimension": "in" },
+    "root": {
+      "type": "gate", "id": "g_or", "op": "or",
+      "inputs": [
+        { "type": "gate", "id": "g_and", "op": "and", "inputs": [
+          { "field": "options.fragile", "op": "eq", "value": true },
+          { "field": "parcel.weight", "op": "gt", "value": 10, "unit": "kg" }
+        ] },
+        { "field": "parcel.packaging_type", "op": "eq", "value": "pallet" }
+      ],
+      "yes": { "type": "action", "id": "a_freight", "do": "use_service", "carrier": "freightcom" },
+      "no": {
+        "type": "gate", "id": "g_not", "op": "not",
+        "inputs": [{ "field": "recipient.country_code", "op": "eq", "value": "US" }],
+        "yes": {
+          "type": "gate", "id": "g_2of3", "op": "at_least", "n": 2,
+          "inputs": [
+            { "field": "parcel.length", "op": "gt", "value": 20 },
+            { "field": "parcel.width", "op": "gt", "value": 20 },
+            { "field": "parcel.declared_value", "op": "between", "value": [100, 500] }
+          ],
+          "yes": { "type": "action", "id": "a_dhl", "do": "use_service", "carrier": "dhl_express" },
+          "no": { "type": "action", "id": "a_fastest", "do": "select", "strategy": "fastest" }
+        },
+        "no": { "type": "action", "id": "a_cheapest", "do": "select", "strategy": "cheapest" }
+      }
+    }
+  },
+  "cases": [
+    { "name": "fragile and heavy: OR short-circuits after AND", "ctx": { "parcel": { "weight": 11 }, "options": { "fragile": true } },
+      "expected": { "action": "a_freight", "trace": [{ "node": "g_and.0", "passed": true }, { "node": "g_and.1", "passed": true }, { "node": "g_and", "passed": true }, { "node": "g_or", "passed": true }, { "node": "a_freight", "passed": true }] } },
+    { "name": "not fragile: AND short-circuits, pallet passes", "ctx": { "parcel": { "weight": 1, "packaging_type": "pallet" } },
+      "expected": { "action": "a_freight", "trace": [{ "node": "g_and.0", "passed": false }, { "node": "g_and", "passed": false }, { "node": "g_or.1", "passed": true }, { "node": "g_or", "passed": true }, { "node": "a_freight", "passed": true }] } },
+    { "name": "domestic US: NOT fails", "ctx": { "parcel": { "weight": 1 }, "recipient": { "country_code": "US" } },
+      "expected": { "action": "a_cheapest", "trace": [{ "node": "g_and.0", "passed": false }, { "node": "g_and", "passed": false }, { "node": "g_or.1", "passed": false }, { "node": "g_or", "passed": false }, { "node": "g_not.0", "passed": true }, { "node": "g_not", "passed": false }, { "node": "a_cheapest", "passed": true }] } },
+    { "name": "international, 2 of 3 met (inches), third skipped", "ctx": { "parcel": { "length": 60, "width": 55, "dimension_unit": "cm" }, "recipient": { "country_code": "FR" } },
+      "expected": { "action": "a_dhl", "trace": [{ "node": "g_and.0", "passed": false }, { "node": "g_and", "passed": false }, { "node": "g_or.1", "passed": false }, { "node": "g_or", "passed": false }, { "node": "g_not.0", "passed": false }, { "node": "g_not", "passed": true }, { "node": "g_2of3.0", "passed": true }, { "node": "g_2of3.1", "passed": true }, { "node": "g_2of3", "passed": true }, { "node": "a_dhl", "passed": true }] } },
+    { "name": "international, at_least stops when it can no longer reach n", "ctx": { "parcel": { "length": 10, "width": 10 }, "recipient": { "country_code": "FR" } },
+      "expected": { "action": "a_fastest", "trace": [{ "node": "g_and.0", "passed": false }, { "node": "g_and", "passed": false }, { "node": "g_or.1", "passed": false }, { "node": "g_or", "passed": false }, { "node": "g_not.0", "passed": false }, { "node": "g_not", "passed": true }, { "node": "g_2of3.0", "passed": false }, { "node": "g_2of3.1", "passed": false }, { "node": "g_2of3", "passed": false }, { "node": "a_fastest", "passed": true }] } }
+  ]
+}

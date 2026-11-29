@@ -1,0 +1,6 @@
+{
+  "name": "Inactive rule returns no action",
+  "rule": { "$schema": "karrio.rule/v1", "id": "rule_off", "name": "Off", "is_active": false,
+    "root": { "type": "action", "id": "a", "do": "select", "strategy": "cheapest" } },
+  "cases": [{ "name": "inactive", "ctx": { "parcel": { "weight": 1 } }, "expected": { "action": null, "trace": [] } }]
+}
